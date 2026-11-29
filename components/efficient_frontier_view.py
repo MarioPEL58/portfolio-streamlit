@@ -968,15 +968,89 @@ def render_efficient_frontier(
             end_date=result["end_date"],
         )
         
-        st.write(list(curves.keys()))
+        # st.write(list(curves.keys()))
         
-        for name, curve in curves.items():
+        # for name, curve in curves.items():
         
-            st.write(
-                f"{name}: "
-                f"{curve.iloc[0]:.2f} → "
-                f"{curve.iloc[-1]:.2f}"
+        #     st.write(
+        #         f"{name}: "
+        #         f"{curve.iloc[0]:.2f} → "
+        #         f"{curve.iloc[-1]:.2f}"
+        #     )
+            
+        fig_compare = go.Figure()
+        
+        fig_compare.add_trace(
+            go.Scatter(
+                x=curves["current"].index,
+                y=curves["current"],
+                mode="lines",
+                name=t(
+                    "efficient_frontier_current_portfolio"
+                ),
+                line=dict(
+                    color="#1f77b4",
+                    width=3,
+                ),
             )
+        )
+        fig_compare.add_trace(
+            go.Scatter(
+                x=curves["min_vol"].index,
+                y=curves["min_vol"],
+                mode="lines",
+                name=t(
+                    "efficient_frontier_min_volatility"
+                ),
+                line=dict(
+                    color="#E53935",
+                    width=2,
+                ),
+            )
+        )
+        fig_compare.add_trace(
+            go.Scatter(
+                x=curves["max_sharpe"].index,
+                y=curves["max_sharpe"],
+                mode="lines",
+                name=t(
+                    "efficient_frontier_max_sharpe"
+                ),
+                line=dict(
+                    color="#00C853",
+                    width=2,
+                ),
+            )
+        )
+        if "selected" in curves:
+        
+            fig_compare.add_trace(
+                go.Scatter(
+                    x=curves["selected"].index,
+                    y=curves["selected"],
+                    mode="lines",
+                    name=t(
+                        "efficient_frontier_selected"
+                    ),
+                    line=dict(
+                        color="#D500F9",
+                        width=3,
+                        dash="dot",
+                    ),
+                )
+            )
+        fig_compare.update_layout(
+            title=t(
+                "efficient_frontier_historical_compare"
+            ),
+            hovermode="x unified",
+            height=600,
+            yaxis_title="Base 100",
+        )
+        st.plotly_chart(
+            fig_compare,
+            width="stretch",
+        )
     # ========================================================
     # Return
     # ========================================================
