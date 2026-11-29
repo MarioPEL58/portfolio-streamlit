@@ -1040,12 +1040,19 @@ def render_efficient_frontier(
                 )
             )
         fig_compare.update_layout(
-            title=t(
-                "efficient_frontier_historical_compare"
-            ),
+            title=None,
             hovermode="x unified",
             height=600,
-            yaxis_title="Base 100",
+            yaxis_title=t(
+                "efficient_frontier_base_100"
+            ),
+            legend=dict(
+                orientation="h",
+                yanchor="bottom",
+                y=1.02,
+                xanchor="left",
+                x=0,
+            ),
         )
         st.plotly_chart(
             fig_compare,
