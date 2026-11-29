@@ -420,3 +420,75 @@ def calculate_efficient_frontier(
         "num_portfolios":
             num_portfolios,
     }
+    
+def build_ef_portfolios(
+    closes: pd.DataFrame,
+    current_weights: pd.Series,
+    min_vol_weights: pd.Series,
+    max_sharpe_weights: pd.Series,
+    start_date,
+    end_date,
+    selected_weights: pd.Series | None = None,
+) -> dict[str, pd.Series]:
+
+    def _build_curve(
+        prices: pd.DataFrame,
+        weights: pd.Series,
+    ) -> pd.Series:
+
+        weights = weights.dropna()
+
+        portfolio_prices = (
+            prices[weights.index]
+            .copy()
+        )
+
+        returns = (
+            portfolio_prices
+            .pct_change()
+            .fillna(0.0)
+        )
+
+        portfolio_returns = (
+            returns
+            .mul(weights, axis=1)
+            .sum(axis=1)
+        )
+
+        curve = (
+            (1.0 + portfolio_returns)
+            .cumprod()
+            * 100.0
+        )
+
+        return curve
+
+    prices = (
+        closes
+        .loc[start_date:end_date]
+        .copy()
+    )
+
+    curves = {
+        "current": _build_curve(
+            prices,
+            current_weights,
+        ),
+        "min_vol": _build_curve(
+            prices,
+            min_vol_weights,
+        ),
+        "max_sharpe": _build_curve(
+            prices,
+            max_sharpe_weights,
+        ),
+    }
+
+    if selected_weights is not None:
+
+        curves["selected"] = _build_curve(
+            prices,
+            selected_weights,
+        )
+
+    return curves
