@@ -952,10 +952,25 @@ def render_efficient_frontier(
     )
     
     with st.expander(
-        "📈 Confronto storico portafogli",
+        f"📈 {t('efficient_frontier_historical_compare')}",
         expanded=False,
     ):
-        st.write("TODO")
+        st.write(list(curves.keys()))
+        
+        for name, curve in curves.items():
+        
+            st.write(f"### {name}")
+        
+            st.write(curve.head())
+        
+            st.write(curve.tail())
+        
+            st.write(
+                "Start:",
+                curve.iloc[0],
+                "End:",
+                curve.iloc[-1],
+            )
     # ========================================================
     # Return
     # ========================================================
