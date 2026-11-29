@@ -941,35 +941,41 @@ def render_efficient_frontier(
         },
     )
     
-    curves = build_ef_portfolios(
-        closes=closes,
-        current_weights=current_weights,
-        min_vol_weights=min_vol_weights,
-        max_sharpe_weights=max_sharpe_weights,
-        selected_weights=selected_weights,
-        start_date=result["start_date"],
-        end_date=result["end_date"],
-    )
-    
     with st.expander(
         f"📈 {t('efficient_frontier_historical_compare')}",
         expanded=False,
     ):
+        compare_start_date = st.date_input(
+            t("efficient_frontier_compare_start_date"),
+            value=pd.to_datetime(
+                result["start_date"]
+            ).date(),
+            min_value=pd.to_datetime(
+                result["start_date"]
+            ).date(),
+            max_value=pd.to_datetime(
+                result["end_date"]
+            ).date(),
+        )
+        
+        curves = build_ef_portfolios(
+            closes=closes,
+            current_weights=current_weights,
+            min_vol_weights=min_vol_weights,
+            max_sharpe_weights=max_sharpe_weights,
+            selected_weights=selected_weights,
+            start_date=pd.Timestamp(compare_start_date),
+            end_date=result["end_date"],
+        )
+        
         st.write(list(curves.keys()))
         
         for name, curve in curves.items():
         
-            st.write(f"### {name}")
-        
-            st.write(curve.head())
-        
-            st.write(curve.tail())
-        
             st.write(
-                "Start:",
-                curve.iloc[0],
-                "End:",
-                curve.iloc[-1],
+                f"{name}: "
+                f"{curve.iloc[0]:.2f} → "
+                f"{curve.iloc[-1]:.2f}"
             )
     # ========================================================
     # Return
