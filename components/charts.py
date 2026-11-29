@@ -271,6 +271,7 @@ def backtest_chart(
                     f"{benchmark_name}"
                 ),
                 line=dict(
+                    color="#E85D04",
                     width=2,
                 ),
                 hovertemplate=(
