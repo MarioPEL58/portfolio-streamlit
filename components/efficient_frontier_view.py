@@ -526,15 +526,6 @@ def render_efficient_frontier(
         #     f"{selected_weights.sum():.6f}"
         # )
     
-    curves = build_ef_portfolios(
-        closes=closes,
-        current_weights=current_weights,
-        min_vol_weights=min_vol_weights,
-        max_sharpe_weights=max_sharpe_weights,
-        selected_weights=selected_weights,
-        start_date=result["start_date"],
-        end_date=result["end_date"],
-    )
     # ========================================================
     # Periodo utilizzato
     # ========================================================
@@ -948,6 +939,16 @@ def render_efficient_frontier(
                     format="%+.2f%%",
                 ),
         },
+    )
+    
+    curves = build_ef_portfolios(
+        closes=closes,
+        current_weights=current_weights,
+        min_vol_weights=min_vol_weights,
+        max_sharpe_weights=max_sharpe_weights,
+        selected_weights=selected_weights,
+        start_date=result["start_date"],
+        end_date=result["end_date"],
     )
     
     with st.expander(
