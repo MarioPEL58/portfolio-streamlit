@@ -443,6 +443,7 @@ efficient_frontier_delta_selected = "Δ Selezionato"
 efficient_frontier_show_assets = "📍 Mostra singoli asset"
 efficient_frontier_assets_trace = "Asset"
 efficient_frontier_historical_compare = "Confronto storico portafogli"
+efficient_frontier_compare_start_date = "Data iniziale confronto"
 # ============================================================
 # MONTE CARLO
 # ============================================================
@@ -971,6 +972,7 @@ efficient_frontier_delta_selected = "Δ Selected"
 efficient_frontier_show_assets = "📍 Show individual assets"
 efficient_frontier_assets_trace = "Assets"
 efficient_frontier_historical_compare = "Historical portfolio comparison"
+efficient_frontier_compare_start_date = "Comparison start date"
 # ============================================================
 # MONTE CARLO
 # ============================================================
