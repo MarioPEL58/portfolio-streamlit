@@ -455,7 +455,6 @@ efficient_frontier_historical_compare = "Confronto storico portafogli"
 efficient_frontier_compare_start_date = "Data iniziale confronto"
 efficient_frontier_base_100 = "Base 100"
 
-efficient_frontier_selected = "Portafoglio selezionato"
 # ============================================================
 # MONTE CARLO
 # ============================================================
@@ -996,7 +995,6 @@ efficient_frontier_historical_compare = "Historical portfolio comparison"
 efficient_frontier_compare_start_date = "Comparison start date"
 efficient_frontier_base_100 = "Base 100"
 
-efficient_frontier_selected = "Selected portfolio"
 # ============================================================
 # MONTE CARLO
 # ============================================================
