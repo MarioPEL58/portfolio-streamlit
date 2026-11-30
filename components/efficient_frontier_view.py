@@ -6,6 +6,7 @@ import streamlit as st
 from services.efficient_frontier import (
     calculate_efficient_frontier,
     build_ef_portfolios,
+    build_ef_portfolio_metrics,
 )
 import plotly.graph_objects as go
 from utils.formatting import color_pl
@@ -1057,6 +1058,15 @@ def render_efficient_frontier(
         st.plotly_chart(
             fig_compare,
             width="stretch",
+        )
+        
+        metrics_df = build_ef_portfolio_metrics(
+            curves=curves,
+            risk_free_rate=risk_free_rate
+        )
+        st.dataframe(
+            metrics_df,
+            width="stretch"
         )
     # ========================================================
     # Return
