@@ -9,7 +9,9 @@ from services.efficient_frontier import (
     build_ef_portfolio_metrics,
 )
 import plotly.graph_objects as go
-from utils.display import get_format_dict_ef_metric
+from utils.display import (
+    get_format_dict_ef_metrics,
+)
 from utils.formatting import color_pl
 from utils.portfolio_utils import build_ticker_names
 from utils.i18n import t
