@@ -492,3 +492,73 @@ def build_ef_portfolios(
         )
 
     return curves
+    
+def build_ef_portfolio_metrics(
+    curves: dict[str, pd.Series],
+    risk_free_rate: float = 0.0,
+) -> pd.DataFrame:
+
+    rows = []
+
+    for name, curve in curves.items():
+
+        curve = curve.dropna()
+
+        if len(curve) < 2:
+            continue
+
+        returns = curve.pct_change().dropna()
+
+        total_return = (
+            curve.iloc[-1] / curve.iloc[0]
+        ) - 1.0
+
+        years = (
+            (curve.index[-1] - curve.index[0]).days
+            / 365.25
+        )
+
+        cagr = (
+            (curve.iloc[-1] / curve.iloc[0])
+            ** (1 / years)
+            - 1.0
+            if years > 0
+            else np.nan
+        )
+
+        volatility = (
+            returns.std()
+            * np.sqrt(252)
+        )
+
+        sharpe = (
+            (returns.mean() * 252 - risk_free_rate)
+            / volatility
+            if volatility > 0
+            else np.nan
+        )
+
+        rolling_max = curve.cummax()
+
+        drawdown = (
+            curve / rolling_max
+            - 1.0
+        )
+
+        max_drawdown = drawdown.min()
+
+        rows.append(
+            {
+                "Portfolio": name,
+                "Performance": total_return,
+                "CAGR": cagr,
+                "Volatility": volatility,
+                "Max Drawdown": max_drawdown,
+                "Sharpe": sharpe,
+            }
+        )
+
+    return (
+        pd.DataFrame(rows)
+        .set_index("Portfolio")
+    )
