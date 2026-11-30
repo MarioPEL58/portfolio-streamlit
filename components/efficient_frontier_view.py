@@ -1077,11 +1077,14 @@ def render_efficient_frontier(
             .map(portfolio_labels)
         )
         
+
+        
         # st.dataframe(
         #     metrics_df,
         #     width="stretch"
         # )
         #st.write(metrics_df.columns.tolist())
+        st.write(metrics_df)
         
         st.dataframe(
             metrics_df,
