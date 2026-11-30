@@ -188,3 +188,13 @@ def get_format_dict_positions(df_base, columns_map=None, lang=None):
             fmt[display_col] = "{:,.2f}"
 
     return fmt
+    
+def get_format_dict_ef_metrics():
+
+    return {
+        "Performance": "{:.2%}",
+        "CAGR": "{:.2%}",
+        "Volatility": "{:.2%}",
+        "Max Drawdown": "{:.2%}",
+        "Sharpe": "{:.2f}",
+    }
