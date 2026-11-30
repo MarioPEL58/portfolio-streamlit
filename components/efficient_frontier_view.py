@@ -1081,7 +1081,8 @@ def render_efficient_frontier(
         #     metrics_df,
         #     width="stretch"
         # )
-    
+        st.write(metrics_df.columns.tolist())
+        
         st.dataframe(
         metrics_df,
         width="stretch",
