@@ -1064,10 +1064,59 @@ def render_efficient_frontier(
             curves=curves,
             risk_free_rate=risk_free_rate
         )
-        st.dataframe(
-            metrics_df,
-            width="stretch"
+        
+        portfolio_labels = {
+            "current": t("efficient_frontier_current_portfolio"),
+            "min_vol": t("efficient_frontier_min_volatility"),
+            "max_sharpe": t("efficient_frontier_max_sharpe"),
+            "selected": t("efficient_frontier_selected"),
+        }
+        
+        metrics_df.index = (
+            metrics_df.index
+            .map(portfolio_labels)
         )
+        
+        # st.dataframe(
+        #     metrics_df,
+        #     width="stretch"
+        # )
+    
+        st.dataframe(
+        metrics_df,
+        width="stretch",
+        column_config={
+            t("efficient_frontier_performance"):
+                st.column_config.NumberColumn(
+                    t("efficient_frontier_performance"),
+                    format="%.2f%%",
+                ),
+    
+            t("efficient_frontier_cagr"):
+                st.column_config.NumberColumn(
+                    t("efficient_frontier_cagr"),
+                    format="%.2f%%",
+                ),
+    
+            t("efficient_frontier_volatility"):
+                st.column_config.NumberColumn(
+                    t("efficient_frontier_volatility"),
+                    format="%.2f%%",
+                ),
+    
+            t("efficient_frontier_max_drawdown"):
+                st.column_config.NumberColumn(
+                    t("efficient_frontier_max_drawdown"),
+                    format="%.2f%%",
+                ),
+    
+            t("efficient_frontier_sharpe"):
+                st.column_config.NumberColumn(
+                    t("efficient_frontier_sharpe"),
+                    format="%.2f",
+                ),
+        },
+    )
     # ========================================================
     # Return
     # ========================================================
