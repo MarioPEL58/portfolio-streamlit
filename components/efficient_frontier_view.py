@@ -9,6 +9,7 @@ from services.efficient_frontier import (
     build_ef_portfolio_metrics,
 )
 import plotly.graph_objects as go
+from utils.display import get_format_dict_ef_metric
 from utils.formatting import color_pl
 from utils.portfolio_utils import build_ticker_names
 from utils.i18n import t
@@ -1084,33 +1085,26 @@ def render_efficient_frontier(
         #     width="stretch"
         # )
         #st.write(metrics_df.columns.tolist())
-        st.write(metrics_df)
+        # st.write(metrics_df)
+        
+        styled_metrics_df = (
+            metrics_df.style
+            .format(
+                get_format_dict_ef_metrics()
+            )
+            .map(
+                color_pl,
+                subset=[
+                    "Performance",
+                    "CAGR",
+                    "Max Drawdown",
+                ],
+            )
+        )
         
         st.dataframe(
-            metrics_df,
+            styled_metrics_df,
             width="stretch",
-            column_config={
-                "Performance":
-                    st.column_config.NumberColumn(
-                        format="%.2f%%"
-                    ),
-                "CAGR":
-                    st.column_config.NumberColumn(
-                        format="%.2f%%"
-                    ),
-                "Volatility":
-                    st.column_config.NumberColumn(
-                        format="%.2f%%"
-                    ),
-                "Max Drawdown":
-                    st.column_config.NumberColumn(
-                        format="%.2f%%"
-                    ),
-                "Sharpe":
-                    st.column_config.NumberColumn(
-                        format="%.4f"
-                    ),
-            },
         )
     # ========================================================
     # Return
