@@ -497,7 +497,10 @@ def build_ef_portfolio_metrics(
     curves: dict[str, pd.Series],
     risk_free_rate: float = 0.0,
 ) -> pd.DataFrame:
-
+    
+    if risk_free_rate is None:
+        risk_free_rate = 0.0
+    
     rows = []
 
     for name, curve in curves.items():
