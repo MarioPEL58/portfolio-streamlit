@@ -1081,43 +1081,34 @@ def render_efficient_frontier(
         #     metrics_df,
         #     width="stretch"
         # )
-        st.write(metrics_df.columns.tolist())
+        #st.write(metrics_df.columns.tolist())
         
         st.dataframe(
-        metrics_df,
-        width="stretch",
-        column_config={
-            t("efficient_frontier_performance"):
-                st.column_config.NumberColumn(
-                    t("efficient_frontier_performance"),
-                    format="%.2f%%",
-                ),
-    
-            t("efficient_frontier_cagr"):
-                st.column_config.NumberColumn(
-                    t("efficient_frontier_cagr"),
-                    format="%.2f%%",
-                ),
-    
-            t("efficient_frontier_volatility"):
-                st.column_config.NumberColumn(
-                    t("efficient_frontier_volatility"),
-                    format="%.2f%%",
-                ),
-    
-            t("efficient_frontier_max_drawdown"):
-                st.column_config.NumberColumn(
-                    t("efficient_frontier_max_drawdown"),
-                    format="%.2f%%",
-                ),
-    
-            t("efficient_frontier_sharpe"):
-                st.column_config.NumberColumn(
-                    t("efficient_frontier_sharpe"),
-                    format="%.2f",
-                ),
-        },
-    )
+            metrics_df,
+            width="stretch",
+            column_config={
+                "Performance":
+                    st.column_config.NumberColumn(
+                        format="%.2f%%"
+                    ),
+                "CAGR":
+                    st.column_config.NumberColumn(
+                        format="%.2f%%"
+                    ),
+                "Volatility":
+                    st.column_config.NumberColumn(
+                        format="%.2f%%"
+                    ),
+                "Max Drawdown":
+                    st.column_config.NumberColumn(
+                        format="%.2f%%"
+                    ),
+                "Sharpe":
+                    st.column_config.NumberColumn(
+                        format="%.4f"
+                    ),
+            },
+        )
     # ========================================================
     # Return
     # ========================================================
