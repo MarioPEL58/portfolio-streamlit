@@ -115,6 +115,10 @@ def get_format_dict(df_base, columns_map=None, lang=None):
         
         # 4.b Prezzo in valuta originale
         elif col_lower == "prezzo locale":
+            st.write(
+                "FORMATTER PREZZO LOCALE",
+                display_col
+            )
             fmt_dict[display_col] = fmt_price_local
             
         # 4.c ) prezzi / costi / cambio
