@@ -75,7 +75,6 @@ def render_positions_table(current):
     # =========================
     df_display = df_base.rename(columns=columns_map)
     
-    st.write(df_base.columns.tolist())
     fmt_dict = get_format_dict_positions(df_base, columns_map)
 
     # =========================
