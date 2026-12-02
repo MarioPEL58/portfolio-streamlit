@@ -19,23 +19,20 @@ def fmt_pct(x):
     except Exception:
         return "-"
         
-def fmt_price_local(x):
-    if pd.isna(x):
-        return ""
-        
-    try:
-        return f"{x:,.2f}"
-    except Exception:
-        return ""
 # def fmt_price_local(x):
-
 #     if pd.isna(x):
-#         return "DEBUG_NA"
-
+#         return ""
+        
 #     try:
 #         return f"{x:,.2f}"
 #     except Exception:
-#         return "DEBUG_ERR"
+#         return ""
+def fmt_price_local(x):
+
+    if pd.isna(x):
+        return ""
+
+    return f"{float(x):,.2f}"
         
 def color_pl(val):
     if pd.isna(val):
