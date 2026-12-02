@@ -188,9 +188,14 @@ def get_format_dict_positions(df_base, columns_map=None, lang=None):
         ]:
             fmt[display_col] = "€ {:,.2f}"
         
-        # Prezzo in valuta originale
-        # elif col_lower == "prezzo locale":
-        #     fmt[display_col] = fmt_price_local
+        elif col_lower == "prezzo locale":
+            st.write(
+                "PRESA PREZZO LOCALE",
+                col,
+                display_col
+            )
+        
+            fmt[display_col] = fmt_price_local
             
         elif any(k in col_lower for k in [
             "prezzo", "price", "cost", "avgcost", "costo"
