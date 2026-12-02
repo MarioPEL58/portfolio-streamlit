@@ -1034,6 +1034,8 @@ def build_portfolio(ops: pd.DataFrame, closes: pd.DataFrame, dividends: pd.DataF
 
     current = current.join(cost_state, how="left").join(meta, how="left")
     current["Valore"] = current["Quantita"] * current["Prezzo Attuale"] * current["Moltiplicatore"]
+
+    current["Prezzo Locale"] = current["Prezzo Locale"].replace({None: pd.NA})
     
     current.loc[current["Valuta"] == "EUR","Prezzo Locale"] = pd.NA # mette na in prezzo locale se valuta == "EUR"
 
