@@ -17,6 +17,7 @@ def get_display_columns():
         "Quantita": t("col_quantity"),
         "Prezzo": t("col_trade_price"),
         "Prezzo Attuale": t("col_price_current"),
+        "Prezzo Locale": t("col_price_local"),
         "Valore": t("col_value"),
         "Dividendi Netti Incassati": t("col_dividends"),
         "Costo Medio Stimato": t("col_avg_cost"),
