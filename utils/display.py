@@ -103,8 +103,20 @@ def get_format_dict(df_base, columns_map=None, lang=None):
         # 3) percentuali
         elif "%" in str(col):
             fmt_dict[display_col] = "{:.2%}"
-
-        # 4) prezzi / costi / cambio
+            
+        # 4.a  Prezzi/costi in EUR
+        elif col_lower in [
+            "prezzo attuale",
+            "costo medio stimato",
+            "costo totale stimato",
+        ]:
+            fmt_dict[display_col] = "€ {:,.2f}"
+        
+        # 4.b Prezzo in valuta originale
+        elif col_lower == "prezzo locale":
+            fmt_dict[display_col] = "{:,.2f}"
+            
+        # 4.c ) prezzi / costi / cambio
         elif any(k in col_lower for k in [
             "prezzo", "price", "cost", "avgcost", "costo", "cambio", "fx"
         ]):
