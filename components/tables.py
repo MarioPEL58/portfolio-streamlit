@@ -31,6 +31,13 @@ def render_positions_table(current):
     
     df_base = current.reset_index().rename(columns={"index": "PositionKey"})
     
+    if "Prezzo Locale" in df_base.columns:
+        df_base["Prezzo Locale"] = (
+            df_base["Prezzo Locale"]
+            .astype(object)
+            .fillna("")
+        )
+    
     show_local_price = (
         "Valuta" in df_base.columns
         and (df_base["Valuta"] != "EUR").any()
