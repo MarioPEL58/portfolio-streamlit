@@ -30,6 +30,11 @@ def render_positions_table(current):
    # st.write(current[current["Valuta"] != "EUR"].head(1).T)
     
     df_base = current.reset_index().rename(columns={"index": "PositionKey"})
+    
+    show_local_price = (
+        "Valuta" in df_base.columns
+        and (df_base["Valuta"] != "EUR").any()
+    )
 
     # =========================
     # ✅ SCELTA COLONNE
@@ -39,7 +44,12 @@ def render_positions_table(current):
             "Ticker",
             "Nome",
             "Quantita",
-            "Prezzo Locale",
+            ]
+        
+        if show_local_price:
+            cols.append("Prezzo Locale")
+        
+        cols.extend([
             "Prezzo Attuale",
             "Costo Medio Stimato",
             "Valore",
@@ -47,7 +57,7 @@ def render_positions_table(current):
             "P/L %",
             "P/L Giornaliero",
             "P/L Giornaliero %",
-        ]
+        ])
     else:
         cols = [
             "Ticker", "Intermediario", "Nome", "Tipo", "Area", "Settore", "Emittente", "Valuta",
