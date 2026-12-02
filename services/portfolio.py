@@ -499,14 +499,18 @@ def build_portfolio(ops: pd.DataFrame, closes: pd.DataFrame, dividends: pd.DataF
         # =========================
         position_to_ticker = ops.groupby("PositionKey")["Ticker"].last()
         position_closes_eur = pd.DataFrame(index=idx)
+        position_closes_native = pd.DataFrame(index=idx)
 
         for pos_key in holdings.columns:
             ticker = position_to_ticker.loc[pos_key]
             if ticker in closes_eur_ticker.columns:
                 position_closes_eur[pos_key] = closes_eur_ticker[ticker]
-
+            if ticker in closes_ticker.columns:
+                position_closes_native[pos_key] = closes_ticker[ticker]
+                
         position_closes_eur = position_closes_eur.reindex(columns=holdings.columns)
-
+        position_closes_native = position_closes_native.reindex(columns=holdings.columns)
+        
         # =========================
         # 8. Valore storico portafoglio
         # =========================
@@ -1007,6 +1011,7 @@ def build_portfolio(ops: pd.DataFrame, closes: pd.DataFrame, dividends: pd.DataF
     # ✅ usa la quantità residua reale del motore costi
     last_qty = cost_state["NetQty"]
     last_close_eur = position_closes_eur.iloc[-1]
+    last_close_native = position_closes_native.iloc[-1]
     last_daily_pl = daily_pl_positions.iloc[-1]
     last_weekly_pl = weekly_pl_positions.iloc[-1]
     last_monthly_pl = monthly_pl_positions.iloc[-1]
@@ -1019,6 +1024,7 @@ def build_portfolio(ops: pd.DataFrame, closes: pd.DataFrame, dividends: pd.DataF
     current = pd.concat([
         last_qty.rename("Quantita"),
         last_close_eur.rename("Prezzo Attuale"),
+        last_close_native.rename("Prezzo Locale"),
         last_daily_pl.rename("P/L Giornaliero"),
         last_weekly_pl.rename("P/L 7 Giorni"),
         last_monthly_pl.rename("P/L 30 Giorni"),
