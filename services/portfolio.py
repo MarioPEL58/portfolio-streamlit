@@ -1033,7 +1033,9 @@ def build_portfolio(ops: pd.DataFrame, closes: pd.DataFrame, dividends: pd.DataF
     current["Ultimo Close Storico"] = last_close_eur
 
     current = current.join(cost_state, how="left").join(meta, how="left")
-    current["Valore"] = current["Quantita"] * current["Prezzo Attuale"] * current["Moltiplicatore"]  
+    current["Valore"] = current["Quantita"] * current["Prezzo Attuale"] * current["Moltiplicatore"]
+    
+    current.loc[current["Valuta"] == "EUR","Prezzo Locale"] = pd.NA # mette na in prezzo locale se valuta == "EUR"
 
     current["Costo Medio Stimato"] = current["AvgCost"]
     current["Costo Totale Stimato"] = current["OpenCost"]
