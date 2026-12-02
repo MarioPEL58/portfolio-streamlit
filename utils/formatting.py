@@ -18,7 +18,16 @@ def fmt_pct(x):
         return f"{x:.2%}"
     except Exception:
         return "-"
+        
+def fmt_price_local(x):
+    if pd.isna(x):
+        return ""
 
+    try:
+        return f"{x:,.2f}"
+    except Exception:
+        return ""
+        
 def color_pl(val):
     if pd.isna(val):
         return ""
