@@ -27,7 +27,7 @@ def render_positions_table(current):
 
     st.divider()
     
-    st.write(current[current["Valuta"] != "EUR"].head(1).T)
+   # st.write(current[current["Valuta"] != "EUR"].head(1).T)
     
     df_base = current.reset_index().rename(columns={"index": "PositionKey"})
 
@@ -39,6 +39,7 @@ def render_positions_table(current):
             "Ticker",
             "Nome",
             "Quantita",
+            "Prezzo Locale",
             "Prezzo Attuale",
             "Costo Medio Stimato",
             "Valore",
@@ -50,7 +51,7 @@ def render_positions_table(current):
     else:
         cols = [
             "Ticker", "Intermediario", "Nome", "Tipo", "Area", "Settore", "Emittente", "Valuta",
-            "Quantita", "Prezzo Attuale", "Valore", "Dividendi Netti Incassati",
+            "Quantita", "Prezzo Locale", "Prezzo Attuale", "Valore", "Dividendi Netti Incassati",
             "Costo Medio Stimato", "Costo Totale Stimato", "P/L", "P/L %",
             "P/L Netto Stimato", "P/L Giornaliero", "P/L Giornaliero %",
         ]
