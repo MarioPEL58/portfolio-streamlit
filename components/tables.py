@@ -107,10 +107,10 @@ def render_positions_table(current):
         "Prezzo Locale"
     )
     
-    if price_local_col in df_display.columns:
+    if local_price_col in df_display.columns:
     
-        df_display[price_local_col] = (
-            df_display[price_local_col]
+        df_display[local_price_col] = (
+            df_display[local_price_col]
             .map(
                 lambda x: (
                     ""
@@ -119,6 +119,8 @@ def render_positions_table(current):
                 )
             )
         )
+    
+        fmt_dict.pop(local_price_col, None)
         
     styled = (
         df_display
