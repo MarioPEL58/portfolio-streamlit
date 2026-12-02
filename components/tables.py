@@ -102,7 +102,7 @@ def render_positions_table(current):
     # =========================
     # ✅ STYLING
     # =========================
-    price_local_col = columns_map.get(
+    local_price_col = columns_map.get(
         "Prezzo Locale",
         "Prezzo Locale"
     )
