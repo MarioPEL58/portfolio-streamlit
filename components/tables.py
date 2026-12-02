@@ -37,16 +37,21 @@ def render_positions_table(current):
     #         .astype(object)
     #         .fillna("")
     #     )
+    st.write(
+        df_base["Prezzo Locale"]
+        .head(30)
+    )
     
+    st.write(
+        df_base["Prezzo Locale"]
+        .isna()
+        .head(30)
+    )
     show_local_price = (
         "Valuta" in df_base.columns
         and (df_base["Valuta"] != "EUR").any()
     )
     
-    st.write(
-        df_base[["Valuta", "Prezzo Locale"]]
-        .head(20)
-    )
     st.write(
         df_base["Prezzo Locale"]
         .apply(type)
