@@ -22,7 +22,9 @@ def fmt_pct(x):
 def fmt_price_local(x):
     if pd.isna(x):
         return ""
-
+    if x is None:
+        return ""
+        
     try:
         return f"{x:,.2f}"
     except Exception:
