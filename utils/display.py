@@ -1,6 +1,7 @@
 import pandas as pd
 import streamlit as st
 from utils.i18n import t
+from utils.formatting import (fmt_eur,fmt_pct,fmt_price_local,)
 
 
 def get_display_columns():
@@ -114,7 +115,7 @@ def get_format_dict(df_base, columns_map=None, lang=None):
         
         # 4.b Prezzo in valuta originale
         elif col_lower == "prezzo locale":
-            fmt_dict[display_col] = "{:,.2f}"
+            fmt_dict[display_col] = fmt_price_local
             
         # 4.c ) prezzi / costi / cambio
         elif any(k in col_lower for k in [
@@ -185,7 +186,7 @@ def get_format_dict_positions(df_base, columns_map=None, lang=None):
         
         # Prezzo in valuta originale
         elif col_lower == "prezzo locale":
-            fmt[display_col] = "{:,.2f}"
+            fmt[display_col] = fmt_price_local
             
         elif any(k in col_lower for k in [
             "prezzo", "price", "cost", "avgcost", "costo"
