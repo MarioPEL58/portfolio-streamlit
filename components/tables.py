@@ -35,7 +35,16 @@ def render_positions_table(current):
         "Valuta" in df_base.columns
         and (df_base["Valuta"] != "EUR").any()
     )
-
+    
+    st.write(
+        df_base[["Valuta", "Prezzo Locale"]]
+        .head(20)
+    )
+    st.write(
+        df_base["Prezzo Locale"]
+        .apply(type)
+        .value_counts()
+    )
     # =========================
     # ✅ SCELTA COLONNE
     # =========================
