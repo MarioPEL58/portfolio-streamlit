@@ -26,7 +26,9 @@ def render_positions_table(current):
         st.caption(f"📦 {len(current)} {t('positions_count')}")
 
     st.divider()
-
+    
+    st.write(current[current["Valuta"] != "EUR"].head(1).T)
+    
     df_base = current.reset_index().rename(columns={"index": "PositionKey"})
 
     # =========================
