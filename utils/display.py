@@ -175,6 +175,18 @@ def get_format_dict_positions(df_base, columns_map=None, lang=None):
         # =========================
         # ✅ PREZZI / COSTI
         # =========================
+        # Prezzi/costi in EUR
+        elif col_lower in [
+            "prezzo attuale",
+            "costo medio stimato",
+            "costo totale stimato",
+        ]:
+            fmt_dict[display_col] = "€ {:,.2f}"
+        
+        # Prezzo in valuta originale
+        elif col_lower == "prezzo locale":
+            fmt_dict[display_col] = "{:,.2f}"
+            
         elif any(k in col_lower for k in [
             "prezzo", "price", "cost", "avgcost", "costo"
         ]):
