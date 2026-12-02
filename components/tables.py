@@ -102,16 +102,24 @@ def render_positions_table(current):
     # =========================
     # ✅ STYLING
     # =========================
-    if "Prezzo Locale" in df_display.columns:
-        df_display["Prezzo Locale"] = (
-            df_display["Prezzo Locale"]
+    price_local_col = columns_map.get(
+        "Prezzo Locale",
+        "Prezzo Locale"
+    )
+    
+    if price_local_col in df_display.columns:
+    
+        df_display[price_local_col] = (
+            df_display[price_local_col]
             .map(
-                lambda x:
-                ""
-                if pd.isna(x)
-                else f"{x:,.2f}"
+                lambda x: (
+                    ""
+                    if pd.isna(x)
+                    else f"{x:,.2f}"
+                )
             )
         )
+        
     styled = (
         df_display
         .style
