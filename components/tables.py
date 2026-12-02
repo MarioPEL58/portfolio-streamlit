@@ -94,18 +94,7 @@ def render_positions_table(current):
     # =========================
     # ✅ DISPLAY
     # =========================
-    if "Prezzo Locale" in df_base.columns:
-    
-        df_base["Prezzo Locale"] = (
-            df_base["Prezzo Locale"]
-            .map(
-                lambda x: (
-                    ""
-                    if pd.isna(x)
-                    else f"{x:,.2f}"
-                )
-            )
-        )
+
     df_display = df_base.rename(columns=columns_map)
     
     fmt_dict = get_format_dict_positions(df_base, columns_map)
@@ -113,6 +102,16 @@ def render_positions_table(current):
     # =========================
     # ✅ STYLING
     # =========================
+    if "Prezzo Locale" in df_display.columns:
+        df_display["Prezzo Locale"] = (
+            df_display["Prezzo Locale"]
+            .map(
+                lambda x:
+                ""
+                if pd.isna(x)
+                else f"{x:,.2f}"
+            )
+        )
     styled = (
         df_display
         .style
