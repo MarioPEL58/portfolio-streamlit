@@ -326,7 +326,15 @@ def render_filters(ops, dividends):
                 st.session_state.selected_brokers
             )
         ]
-
+        
+    if show_accounts and st.session_state.selected_accounts:
+    
+        ops_filtered = ops_filtered[
+            ops_filtered["Conto"].astype(str).str.strip().isin(
+                st.session_state.selected_accounts
+            )
+        ]
+        
     if st.session_state.selected_types:
         ops_filtered = ops_filtered[
             ops_filtered["Tipo"].astype(str).str.strip().isin(
@@ -370,7 +378,10 @@ def render_filters(ops, dividends):
         active_filters.append(
             f"{t('filter_brokers')} ({', '.join(st.session_state.selected_brokers)})"
         )
-
+    if (show_accounts and set(st.session_state.selected_accounts) != set(all_accounts)):
+        active_filters.append(
+            f"Conto ({', '.join(st.session_state.selected_accounts)})"
+        )
     if set(st.session_state.selected_types) != set(all_types):
         active_filters.append(
             f"{t('filter_types')} ({', '.join(st.session_state.selected_types)})"
@@ -428,6 +439,11 @@ def render_filters(ops, dividends):
         "dividends": dividends_filtered,
         "tickers": sorted(ops_filtered["Ticker"].dropna().unique().tolist()),
         "brokers": st.session_state.selected_brokers,
+        "accounts": (
+            st.session_state.selected_accounts
+            if show_accounts
+            else []
+        ),
         "types": st.session_state.selected_types,
         "operations": st.session_state.selected_operations,
         "only_active": st.session_state.only_active,
