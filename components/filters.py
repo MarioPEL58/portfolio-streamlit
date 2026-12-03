@@ -32,7 +32,9 @@ def render_filters(ops, dividends):
     all_brokers = sorted(
         ops["Intermediario"].dropna().astype(str).str.strip().unique().tolist()
     )
-
+    all_accounts = sorted(
+        ops["Conto"].dropna().astype(str).str.strip().unique().tolist()
+    )
     all_types = sorted(
         ops["Tipo"].dropna().astype(str).str.strip().unique().tolist()
     )
@@ -88,6 +90,9 @@ def render_filters(ops, dividends):
     if "selected_brokers" not in st.session_state:
         st.session_state.selected_brokers = all_brokers
 
+    if "selected_accounts" not in st.session_state:
+        st.session_state.selected_accounts = all_accounts
+        
     if "selected_types" not in st.session_state:
         st.session_state.selected_types = all_types
 
@@ -101,7 +106,9 @@ def render_filters(ops, dividends):
     st.session_state.selected_brokers = [
         b for b in st.session_state.selected_brokers if b in all_brokers
     ]
-
+    st.session_state.selected_accounts = [
+        a for a in st.session_state.selected_accounts if a in all_accounts
+    ]
     st.session_state.selected_types = [
         t_ for t_ in st.session_state.selected_types if t_ in all_types
     ]
@@ -120,6 +127,7 @@ def render_filters(ops, dividends):
     # -------------------------
     # widgets
     # -------------------------
+    
     col1, col2, col3 = st.columns(3)
 
     with col1:
