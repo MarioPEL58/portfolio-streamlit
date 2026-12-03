@@ -329,6 +329,7 @@ def load_operations_from_excel(file_obj) -> pd.DataFrame:
 
     out["ID"] = df[cols["ID"]] if cols.get("ID") is not None else np.nan
     out["Intermediario"] = df[cols["Intermediario"]] if cols.get("Intermediario") is not None else ""
+    out["Conto"] = (df[cols["Conto"]] if cols.get("Conto") is not None else out["Intermediario"])
     out["Prezzo"] = parse_numeric(df[cols["Prezzo"]]) if cols.get("Prezzo") is not None else np.nan
     out["SpeseEuro"] = (
         parse_numeric(df[cols["SpeseEuro"]]).fillna(0.0)
