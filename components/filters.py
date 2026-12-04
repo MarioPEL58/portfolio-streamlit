@@ -347,7 +347,6 @@ def render_filters(ops, dividends):
                 st.session_state.selected_accounts
             )
         ]
-        st.write("CONTI FILTRATI",ops_filtered["Conto"].unique())
         
     if st.session_state.selected_types:
         ops_filtered = ops_filtered[
