@@ -172,7 +172,7 @@ def render_filters(ops, dividends):
     
     if "account" in layout:
         with layout["account"]:
-            st.markdown("**Conto**")
+            st.markdown(f"**{t('filter_accounts')}**")
     
     with layout["type"]:
         st.markdown(f"**{t('filter_types')}**")
