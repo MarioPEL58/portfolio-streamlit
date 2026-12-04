@@ -143,91 +143,87 @@ def render_filters(ops, dividends):
     show_accounts = len(all_accounts) > 1
     show_brokers = len(all_brokers) > 1
     
-    if show_accounts:
-        col1, col2, col3, col4 = st.columns(4)
-    else:
-        col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.markdown(
-            f"**{t('filter_brokers')}**"
-        )
+    filter_columns = []
     
-        if show_accounts:
-        
-            with col2:
-                st.markdown("**Conto**")
-        
-            with col3:
-                st.markdown(f"**{t('filter_types')}**")
-        
-            with col4:
-                st.markdown(f"**{t('filter_operations')}**")
-        
-        else:
-        
-            with col2:
-                st.markdown(f"**{t('filter_types')}**")
-        
-            with col3:
-                st.markdown(f"**{t('filter_operations')}**")
-        
-    if show_accounts:
-        col1, col2, col3, col4 = st.columns(4)
-    else:
-        col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.multiselect(
-            t("filter_brokers"),
-            options=all_brokers,
-            # default=st.session_state.selected_brokers,
-            key="selected_brokers",
-            label_visibility="collapsed",
-        )
+    if show_brokers:
+        filter_columns.append("broker")
     
     if show_accounts:
+        filter_columns.append("account")
+    
+    filter_columns.extend([
+        "type",
+        "operations",
+    ])
+    
+    cols = st.columns(len(filter_columns))
+    
+    layout = dict(
+        zip(
+            filter_columns,
+            cols,
+            strict=False,
+        )
+    )
 
-        with col2:
+    if "broker" in layout:
+        with layout["broker"]:
+            st.markdown(f"**{t('filter_brokers')}**")
+    
+    if "account" in layout:
+        with layout["account"]:
+            st.markdown("**Conto**")
+    
+    with layout["type"]:
+        st.markdown(f"**{t('filter_types')}**")
+    
+    with layout["operations"]:
+        st.markdown(f"**{t('filter_operations')}**")
+    #
+    # widgete filter 
+    #
+    
+    cols = st.columns(len(filter_columns))
+    
+    layout = dict(
+        zip(
+            filter_columns,
+            cols,
+            strict=False,
+        )
+    )
+
+    if "broker" in layout:
+        with layout["broker"]:
+            st.multiselect(
+                t("filter_brokers"),
+                options=all_brokers,
+                key="selected_brokers",
+                label_visibility="collapsed",
+            )
+    
+    if "account" in layout:
+        with layout["account"]:
             st.multiselect(
                 "Conto",
                 options=all_accounts,
                 key="selected_accounts",
                 label_visibility="collapsed",
             )
-    
-        type_column = col3
-        operations_column = col4
-    
-    else:
-    
-        type_column = col2
-        operations_column = col3
-        
-    with type_column:
+            
+    with layout["type"]:
         st.multiselect(
             t("filter_types"),
             options=all_types,
-            # default=st.session_state.selected_types,
             key="selected_types",
             label_visibility="collapsed",
         )
-
-    # with col3:
-    #     st.multiselect(
-    #         t("filter_operations"),
-    #         options=all_operations,
-    #         #  default=st.session_state.selected_operations,
-    #         key="selected_operations",
-    #         select_all=True,
-    #         width="stretch",
-    #     )
 
     # =========================================================
     # Filtro operazioni con checkbox
     # =========================================================
     
-    with operations_column:
+    with layout["operations"]:
         
         with st.expander(" ",expanded=False,
         ):
