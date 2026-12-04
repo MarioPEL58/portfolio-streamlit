@@ -77,7 +77,20 @@ def render_filters(ops, dividends):
             .str.strip()
             .isin(selected_types)
         ]
+        
+    selected_accounts = st.session_state.get(
+        "selected_accounts",
+        all_accounts
+    )
     
+    if (len(all_accounts) > 1 and selected_accounts and len(selected_accounts) < len(all_accounts)):
+        ops_for_operations = ops_for_operations[
+            ops_for_operations["Conto"]
+            .astype(str)
+            .str.strip()
+            .isin(selected_accounts)
+        ]
+        
     all_operations = sorted(
         ops_for_operations["OperationLabel"]
         .dropna()
