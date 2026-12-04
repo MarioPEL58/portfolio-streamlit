@@ -141,6 +141,7 @@ def render_filters(ops, dividends):
     # widgets
     # -------------------------
     show_accounts = len(all_accounts) > 1
+    show_brokers = len(all_brokers) > 1
     
     if show_accounts:
         col1, col2, col3, col4 = st.columns(4)
