@@ -947,7 +947,7 @@ def render_efficient_frontier(
     
     with st.expander(
         f"📈 {t('efficient_frontier_historical_compare')}",
-        expanded=False,
+        expanded=True,
     ):
         compare_start_date = st.date_input(
             t("efficient_frontier_compare_start_date"),
