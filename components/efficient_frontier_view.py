@@ -951,19 +951,21 @@ def render_efficient_frontier(
         if weight > 0.0001
     )
     
-    selected_formula = " + ".join(
-        f"{ticker}*{weight * 100:.2f}"
-        for ticker, weight in selected_weights.items()
-        if weight > 0.0001
-    )
-    
     with st.expander("📋 Formule portafoglio"):
     
         st.caption("Portafoglio attuale")
         st.code(actual_formula)
     
-        st.caption("Portafoglio selezionato")
-        st.code(selected_formula)
+        if selected_weights is not None:
+    
+            selected_formula = " + ".join(
+                f"{ticker}*{weight * 100:.2f}"
+                for ticker, weight in selected_weights.items()
+                if weight > 0.0001
+            )
+    
+            st.caption("Portafoglio selezionato")
+            st.code(selected_formula)
         
     with st.expander(
         f"📈 {t('efficient_frontier_historical_compare')}",
