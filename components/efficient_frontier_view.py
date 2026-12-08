@@ -945,6 +945,16 @@ def render_efficient_frontier(
         },
     )
     
+    formula = " + ".join(
+        f"{ticker}*{round(weight * 100, 2)}"
+        for ticker, weight in selected_weights.items()
+        if weight > 0
+    )
+    
+    with st.expander("📋 Formula portafoglio"):
+    
+        st.code(formula)
+        
     with st.expander(
         f"📈 {t('efficient_frontier_historical_compare')}",
         expanded=True,
