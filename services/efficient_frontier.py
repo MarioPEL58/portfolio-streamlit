@@ -420,3 +420,148 @@ def calculate_efficient_frontier(
         "num_portfolios":
             num_portfolios,
     }
+    
+def build_ef_portfolios(
+    closes: pd.DataFrame,
+    current_weights: pd.Series,
+    min_vol_weights: pd.Series,
+    max_sharpe_weights: pd.Series,
+    start_date,
+    end_date,
+    selected_weights: pd.Series | None = None,
+) -> dict[str, pd.Series]:
+
+    def _build_curve(
+        prices: pd.DataFrame,
+        weights: pd.Series,
+    ) -> pd.Series:
+
+        weights = weights.dropna()
+
+        portfolio_prices = (
+            prices[weights.index]
+            .copy()
+        )
+
+        returns = (
+            portfolio_prices
+            .pct_change()
+            .fillna(0.0)
+        )
+
+        portfolio_returns = (
+            returns
+            .mul(weights, axis=1)
+            .sum(axis=1)
+        )
+
+        curve = (
+            (1.0 + portfolio_returns)
+            .cumprod()
+            * 100.0
+        )
+
+        return curve
+
+    prices = (
+        closes
+        .loc[start_date:end_date]
+        .copy()
+    )
+
+    curves = {
+        "current": _build_curve(
+            prices,
+            current_weights,
+        ),
+        "min_vol": _build_curve(
+            prices,
+            min_vol_weights,
+        ),
+        "max_sharpe": _build_curve(
+            prices,
+            max_sharpe_weights,
+        ),
+    }
+
+    if selected_weights is not None:
+
+        curves["selected"] = _build_curve(
+            prices,
+            selected_weights,
+        )
+
+    return curves
+    
+def build_ef_portfolio_metrics(
+    curves: dict[str, pd.Series],
+    risk_free_rate: float = 0.0,
+) -> pd.DataFrame:
+    
+    if risk_free_rate is None:
+        risk_free_rate = 0.0
+    
+    rows = []
+
+    for name, curve in curves.items():
+
+        curve = curve.dropna()
+
+        if len(curve) < 2:
+            continue
+
+        returns = curve.pct_change().dropna()
+
+        total_return = (
+            curve.iloc[-1] / curve.iloc[0]
+        ) - 1.0
+
+        years = (
+            (curve.index[-1] - curve.index[0]).days
+            / 365.25
+        )
+
+        cagr = (
+            (curve.iloc[-1] / curve.iloc[0])
+            ** (1 / years)
+            - 1.0
+            if years > 0
+            else np.nan
+        )
+
+        volatility = (
+            returns.std()
+            * np.sqrt(252)
+        )
+
+        sharpe = (
+            (returns.mean() * 252 - risk_free_rate)
+            / volatility
+            if volatility > 0
+            else np.nan
+        )
+
+        rolling_max = curve.cummax()
+
+        drawdown = (
+            curve / rolling_max
+            - 1.0
+        )
+
+        max_drawdown = drawdown.min()
+
+        rows.append(
+            {
+                "Portfolio": name,
+                "Performance": total_return,
+                "CAGR": cagr,
+                "Volatility": volatility,
+                "Max Drawdown": max_drawdown,
+                "Sharpe": sharpe,
+            }
+        )
+
+    return (
+        pd.DataFrame(rows)
+        .set_index("Portfolio")
+    )

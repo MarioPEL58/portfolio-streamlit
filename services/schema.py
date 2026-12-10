@@ -1,6 +1,7 @@
 COLUMN_ALIASES = {
     "ID": ["id"],
-    "Intermediario": ["intermediario", "broker", "banca", "conto", "account"],
+    "Intermediario": ["intermediario", "broker", "banca", "bank"],
+    "Conto": ["conto", "account", "portfolio", "subaccount", "sub-account"],
     "Ticker": ["ticker", "symbol", "simbolo", "isin"],
     "Data": ["data", "date"],
     "Quantita": ["quantità", "quantita", "quantity", "qty", "qta"],

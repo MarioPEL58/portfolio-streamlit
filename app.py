@@ -120,6 +120,7 @@ try:
     # # debug 
     # st.write("START KEYS:", start_ops["PositionKey"].unique())
     # st.write("OPS KEYS:", ops["PositionKey"].unique())
+    # st.write(ops[["Ticker", "Intermediario","Conto"]].head(20))
 
     if not start_ops.empty:
         ops = pd.concat([start_ops, ops], ignore_index=True)

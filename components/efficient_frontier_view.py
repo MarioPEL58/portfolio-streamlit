@@ -5,8 +5,13 @@ import streamlit as st
 
 from services.efficient_frontier import (
     calculate_efficient_frontier,
+    build_ef_portfolios,
+    build_ef_portfolio_metrics,
 )
 import plotly.graph_objects as go
+from utils.display import (
+    get_format_dict_ef_metrics,
+)
 from utils.formatting import color_pl
 from utils.portfolio_utils import build_ticker_names
 from utils.i18n import t
@@ -939,6 +944,192 @@ def render_efficient_frontier(
                 ),
         },
     )
+    
+    actual_formula = " + ".join(
+        f"{ticker}*{weight * 100:.2f}"
+        for ticker, weight in current_weights.items()
+        if weight > 0.0001
+    )
+    
+    with st.expander("📋 Formule portafoglio"):
+    
+        st.caption("Portafoglio attuale")
+        st.code(actual_formula)
+    
+        if selected_weights is not None:
+    
+            selected_formula = " + ".join(
+                f"{ticker}*{weight * 100:.2f}"
+                for ticker, weight in selected_weights.items()
+                if weight > 0.0001
+            )
+    
+            st.caption("Portafoglio selezionato")
+            st.code(selected_formula)
+        
+    with st.expander(
+        f"📈 {t('efficient_frontier_historical_compare')}",
+        expanded=True,
+    ):
+        compare_start_date = st.date_input(
+            t("efficient_frontier_compare_start_date"),
+            value=pd.to_datetime(
+                result["start_date"]
+            ).date(),
+            min_value=pd.to_datetime(
+                result["start_date"]
+            ).date(),
+            max_value=pd.to_datetime(
+                result["end_date"]
+            ).date(),
+        )
+        
+        curves = build_ef_portfolios(
+            closes=closes,
+            current_weights=current_weights,
+            min_vol_weights=min_vol_weights,
+            max_sharpe_weights=max_sharpe_weights,
+            selected_weights=selected_weights,
+            start_date=pd.Timestamp(compare_start_date),
+            end_date=result["end_date"],
+        )
+        
+        # st.write(list(curves.keys()))
+        
+        # for name, curve in curves.items():
+        
+        #     st.write(
+        #         f"{name}: "
+        #         f"{curve.iloc[0]:.2f} → "
+        #         f"{curve.iloc[-1]:.2f}"
+        #     )
+            
+        fig_compare = go.Figure()
+        
+        fig_compare.add_trace(
+            go.Scatter(
+                x=curves["current"].index,
+                y=curves["current"],
+                mode="lines",
+                name=t(
+                    "efficient_frontier_current_portfolio"
+                ),
+                line=dict(
+                    color="#1f77b4",
+                    width=3,
+                ),
+            )
+        )
+        fig_compare.add_trace(
+            go.Scatter(
+                x=curves["min_vol"].index,
+                y=curves["min_vol"],
+                mode="lines",
+                name=t(
+                    "efficient_frontier_min_volatility"
+                ),
+                line=dict(
+                    color="#E53935",
+                    width=2,
+                ),
+            )
+        )
+        fig_compare.add_trace(
+            go.Scatter(
+                x=curves["max_sharpe"].index,
+                y=curves["max_sharpe"],
+                mode="lines",
+                name=t(
+                    "efficient_frontier_max_sharpe"
+                ),
+                line=dict(
+                    color="#00C853",
+                    width=2,
+                ),
+            )
+        )
+        if "selected" in curves:
+        
+            fig_compare.add_trace(
+                go.Scatter(
+                    x=curves["selected"].index,
+                    y=curves["selected"],
+                    mode="lines",
+                    name=t(
+                        "efficient_frontier_selected"
+                    ),
+                    line=dict(
+                        color="#D500F9",
+                        width=3,
+                        dash="dot",
+                    ),
+                )
+            )
+        fig_compare.update_layout(
+            title=None,
+            hovermode="x unified",
+            height=600,
+            yaxis_title=t(
+                "efficient_frontier_base_100"
+            ),
+            legend=dict(
+                orientation="h",
+                yanchor="bottom",
+                y=1.02,
+                xanchor="left",
+                x=0,
+            ),
+        )
+        st.plotly_chart(
+            fig_compare,
+            width="stretch",
+        )
+        
+        metrics_df = build_ef_portfolio_metrics(
+            curves=curves,
+            risk_free_rate=risk_free_rate
+        )
+        
+        portfolio_labels = {
+            "current": t("efficient_frontier_current_portfolio"),
+            "min_vol": t("efficient_frontier_min_volatility"),
+            "max_sharpe": t("efficient_frontier_max_sharpe"),
+            "selected": t("efficient_frontier_selected"),
+        }
+        
+        metrics_df.index = (
+            metrics_df.index
+            .map(portfolio_labels)
+        )
+        
+
+        
+        # st.dataframe(
+        #     metrics_df,
+        #     width="stretch"
+        # )
+        #st.write(metrics_df.columns.tolist())
+        # st.write(metrics_df)
+        
+        styled_metrics_df = (
+            metrics_df.style
+            .format(
+                get_format_dict_ef_metrics()
+            )
+            .map(
+                color_pl,
+                subset=[
+                    "Performance",
+                    "CAGR",
+                    "Max Drawdown",
+                ],
+            )
+        )
+        
+        st.dataframe(
+            styled_metrics_df,
+            width="stretch",
+        )
     # ========================================================
     # Return
     # ========================================================

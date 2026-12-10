@@ -1,5 +1,5 @@
 [app]
-version = "2.0.0"
+version = "2.1.0"
 
 [ui]
 # puoi tenerlo vuoto o usarlo per defaults comuni in futuro
@@ -182,6 +182,7 @@ show_all_columns = "Mostra tutte le colonne"
 # FILTRI
 filters_title = "### 🎛️ Filtri"
 filter_brokers = "Intermediari"
+filter_accounts = "Conti"
 filter_types = "Tipo"
 filter_operations = "Operazioni"
 filter_active_only = "Solo posizioni attive"
@@ -266,6 +267,7 @@ col_issuer = "Emittente"
 col_currency = "Valuta"
 col_quantity = "Quantità"
 col_price_current = "Prezzo attuale"
+col_price_local = "Prezzo locale"
 col_value = "Valore"
 col_dividends = "Dividendi netti incassati"
 col_avg_cost = "Costo medio stimato"
@@ -442,6 +444,17 @@ efficient_frontier_selected = "Selezionato"
 efficient_frontier_delta_selected = "Δ Selezionato"
 efficient_frontier_show_assets = "📍 Mostra singoli asset"
 efficient_frontier_assets_trace = "Asset"
+
+efficient_frontier_metrics = "Metriche portafogli"
+
+efficient_frontier_performance = "Performance"
+efficient_frontier_cagr = "CAGR"
+efficient_frontier_max_drawdown = "Max Drawdown"
+
+efficient_frontier_historical_compare = "Confronto storico portafogli"
+efficient_frontier_compare_start_date = "Data iniziale confronto"
+efficient_frontier_base_100 = "Base 100"
+
 # ============================================================
 # MONTE CARLO
 # ============================================================
@@ -709,6 +722,7 @@ show_all_columns = "Show all columns"
 # in filters.py 
 filters_title = "### 🎛️ Filters"
 filter_brokers = "Brokers"
+filter_accounts = "Accounts"
 filter_types = "Type"
 filter_operations = "Operations"
 filter_active_only = "Active positions only"
@@ -792,6 +806,7 @@ col_issuer = "Issuer"
 col_currency = "Currency"
 col_quantity = "Quantity"
 col_price_current = "Current price"
+col_price_local = "Local price"
 col_value = "Value"
 col_dividends = "Net dividends received"
 col_avg_cost = "Estimated average cost"
@@ -969,6 +984,17 @@ efficient_frontier_selected = "Selected"
 efficient_frontier_delta_selected = "Δ Selected"
 efficient_frontier_show_assets = "📍 Show individual assets"
 efficient_frontier_assets_trace = "Assets"
+
+efficient_frontier_metrics = "Portfolio metrics"
+
+efficient_frontier_performance = "Performance"
+efficient_frontier_cagr = "CAGR"
+efficient_frontier_max_drawdown = "Maximum Drawdown"
+
+efficient_frontier_historical_compare = "Historical portfolio comparison"
+efficient_frontier_compare_start_date = "Comparison start date"
+efficient_frontier_base_100 = "Base 100"
+
 # ============================================================
 # MONTE CARLO
 # ============================================================

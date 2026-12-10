@@ -26,9 +26,16 @@ def render_positions_table(current):
         st.caption(f"📦 {len(current)} {t('positions_count')}")
 
     st.divider()
-
+    
+   # st.write(current[current["Valuta"] != "EUR"].head(1).T)
+    
     df_base = current.reset_index().rename(columns={"index": "PositionKey"})
 
+    show_local_price = (
+        "Valuta" in df_base.columns
+        and (df_base["Valuta"] != "EUR").any()
+    )
+    
     # =========================
     # ✅ SCELTA COLONNE
     # =========================
@@ -37,6 +44,12 @@ def render_positions_table(current):
             "Ticker",
             "Nome",
             "Quantita",
+            ]
+        
+        if show_local_price:
+            cols.append("Prezzo Locale")
+        
+        cols.extend([
             "Prezzo Attuale",
             "Costo Medio Stimato",
             "Valore",
@@ -44,11 +57,11 @@ def render_positions_table(current):
             "P/L %",
             "P/L Giornaliero",
             "P/L Giornaliero %",
-        ]
+        ])
     else:
         cols = [
             "Ticker", "Intermediario", "Nome", "Tipo", "Area", "Settore", "Emittente", "Valuta",
-            "Quantita", "Prezzo Attuale", "Valore", "Dividendi Netti Incassati",
+            "Quantita", "Prezzo Locale", "Prezzo Attuale", "Valore", "Dividendi Netti Incassati",
             "Costo Medio Stimato", "Costo Totale Stimato", "P/L", "P/L %",
             "P/L Netto Stimato", "P/L Giornaliero", "P/L Giornaliero %",
         ]
@@ -60,13 +73,34 @@ def render_positions_table(current):
     # =========================
     # ✅ DISPLAY
     # =========================
-    df_display = df_base.rename(columns=columns_map)
 
+    df_display = df_base.rename(columns=columns_map)
+    
     fmt_dict = get_format_dict_positions(df_base, columns_map)
 
     # =========================
     # ✅ STYLING
     # =========================
+    local_price_col = columns_map.get(
+        "Prezzo Locale",
+        "Prezzo Locale"
+    )
+    
+    if local_price_col in df_display.columns:
+    
+        df_display[local_price_col] = (
+            df_display[local_price_col]
+            .map(
+                lambda x: (
+                    ""
+                    if pd.isna(x)
+                    else f"{x:,.2f}"
+                )
+            )
+        )
+    
+        fmt_dict.pop(local_price_col, None)
+        
     styled = (
         df_display
         .style

@@ -32,7 +32,9 @@ def render_filters(ops, dividends):
     all_brokers = sorted(
         ops["Intermediario"].dropna().astype(str).str.strip().unique().tolist()
     )
-
+    all_accounts = sorted(
+        ops["Conto"].dropna().astype(str).str.strip().unique().tolist()
+    )
     all_types = sorted(
         ops["Tipo"].dropna().astype(str).str.strip().unique().tolist()
     )
@@ -75,7 +77,20 @@ def render_filters(ops, dividends):
             .str.strip()
             .isin(selected_types)
         ]
+        
+    selected_accounts = st.session_state.get(
+        "selected_accounts",
+        all_accounts
+    )
     
+    if (len(all_accounts) > 1 and selected_accounts and len(selected_accounts) < len(all_accounts)):
+        ops_for_operations = ops_for_operations[
+            ops_for_operations["Conto"]
+            .astype(str)
+            .str.strip()
+            .isin(selected_accounts)
+        ]
+        
     all_operations = sorted(
         ops_for_operations["OperationLabel"]
         .dropna()
@@ -88,6 +103,9 @@ def render_filters(ops, dividends):
     if "selected_brokers" not in st.session_state:
         st.session_state.selected_brokers = all_brokers
 
+    if "selected_accounts" not in st.session_state:
+        st.session_state.selected_accounts = all_accounts
+        
     if "selected_types" not in st.session_state:
         st.session_state.selected_types = all_types
 
@@ -101,7 +119,9 @@ def render_filters(ops, dividends):
     st.session_state.selected_brokers = [
         b for b in st.session_state.selected_brokers if b in all_brokers
     ]
-
+    st.session_state.selected_accounts = [
+        a for a in st.session_state.selected_accounts if a in all_accounts
+    ]
     st.session_state.selected_types = [
         t_ for t_ in st.session_state.selected_types if t_ in all_types
     ]
@@ -120,58 +140,90 @@ def render_filters(ops, dividends):
     # -------------------------
     # widgets
     # -------------------------
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.markdown(
-            f"**{t('filter_brokers')}**"
-        )
+    show_accounts = len(all_accounts) > 1
+    show_brokers = len(all_brokers) > 1
     
-    with col2:
-        st.markdown(
-            f"**{t('filter_types')}**"
-        )
+    filter_columns = []
     
-    with col3:
-        st.markdown(
-            f"**{t('filter_operations')}**"
+    if show_brokers:
+        filter_columns.append("broker")
+    
+    if show_accounts:
+        filter_columns.append("account")
+    
+    filter_columns.extend([
+        "type",
+        "operations",
+    ])
+    
+    cols = st.columns(len(filter_columns))
+    
+    layout = dict(
+        zip(
+            filter_columns,
+            cols,
+            strict=False,
         )
-        
-    col1, col2, col3 = st.columns(3)
+    )
 
-    with col1:
-        st.multiselect(
-            t("filter_brokers"),
-            options=all_brokers,
-            # default=st.session_state.selected_brokers,
-            key="selected_brokers",
-            label_visibility="collapsed",
+    if "broker" in layout:
+        with layout["broker"]:
+            st.markdown(f"**{t('filter_brokers')}**")
+    
+    if "account" in layout:
+        with layout["account"]:
+            st.markdown(f"**{t('filter_accounts')}**")
+    
+    with layout["type"]:
+        st.markdown(f"**{t('filter_types')}**")
+    
+    with layout["operations"]:
+        st.markdown(f"**{t('filter_operations')}**")
+    #
+    # widgete filter 
+    #
+    
+    cols = st.columns(len(filter_columns))
+    
+    layout = dict(
+        zip(
+            filter_columns,
+            cols,
+            strict=False,
         )
+    )
 
-    with col2:
+    if "broker" in layout:
+        with layout["broker"]:
+            st.multiselect(
+                t("filter_brokers"),
+                options=all_brokers,
+                key="selected_brokers",
+                label_visibility="collapsed",
+            )
+    
+    if "account" in layout:
+        with layout["account"]:
+            st.multiselect(
+                "Conto",
+                options=all_accounts,
+                key="selected_accounts",
+                label_visibility="collapsed",
+            )
+            
+    with layout["type"]:
         st.multiselect(
             t("filter_types"),
             options=all_types,
-            # default=st.session_state.selected_types,
             key="selected_types",
             label_visibility="collapsed",
         )
-
-    # with col3:
-    #     st.multiselect(
-    #         t("filter_operations"),
-    #         options=all_operations,
-    #         #  default=st.session_state.selected_operations,
-    #         key="selected_operations",
-    #         select_all=True,
-    #         width="stretch",
-    #     )
 
     # =========================================================
     # Filtro operazioni con checkbox
     # =========================================================
     
-    with col3:
+    with layout["operations"]:
         
         with st.expander(" ",expanded=False,
         ):
@@ -284,7 +336,15 @@ def render_filters(ops, dividends):
                 st.session_state.selected_brokers
             )
         ]
-
+        
+    if show_accounts and st.session_state.selected_accounts:
+    
+        ops_filtered = ops_filtered[
+            ops_filtered["Conto"].astype(str).str.strip().isin(
+                st.session_state.selected_accounts
+            )
+        ]
+        
     if st.session_state.selected_types:
         ops_filtered = ops_filtered[
             ops_filtered["Tipo"].astype(str).str.strip().isin(
@@ -328,7 +388,10 @@ def render_filters(ops, dividends):
         active_filters.append(
             f"{t('filter_brokers')} ({', '.join(st.session_state.selected_brokers)})"
         )
-
+    if (show_accounts and set(st.session_state.selected_accounts) != set(all_accounts)):
+        active_filters.append(
+            f"Conto ({', '.join(st.session_state.selected_accounts)})"
+        )
     if set(st.session_state.selected_types) != set(all_types):
         active_filters.append(
             f"{t('filter_types')} ({', '.join(st.session_state.selected_types)})"
@@ -386,6 +449,11 @@ def render_filters(ops, dividends):
         "dividends": dividends_filtered,
         "tickers": sorted(ops_filtered["Ticker"].dropna().unique().tolist()),
         "brokers": st.session_state.selected_brokers,
+        "accounts": (
+            st.session_state.selected_accounts
+            if show_accounts
+            else []
+        ),
         "types": st.session_state.selected_types,
         "operations": st.session_state.selected_operations,
         "only_active": st.session_state.only_active,
