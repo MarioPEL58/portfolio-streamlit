@@ -37,6 +37,7 @@ Foglio principale contenente acquisti e vendite.
 | Data | Sì |
 | Ticker | Sì |
 | Quantita | Sì |
+| Prezzo | Sì |
 
 ### Colonne supportate
 
