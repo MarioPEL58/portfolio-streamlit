@@ -366,7 +366,9 @@ def load_operations_from_excel(file_obj) -> pd.DataFrame:
     )
     
     out["Nome"] = df[cols["Nome"]] if cols.get("Nome") is not None else out["Ticker"]
-    out["Tipo"] = df[cols["Tipo"]] if cols.get("Tipo") is not None else ""
+    out["Tipo"] = df[cols["Tipo"]] if cols.get("Tipo") is not None else "Asset"
+    out["Tipo"] = (out["Tipo"].fillna("Asset").astype(str).str.strip().replace("", "Asset"))
+
     out["Area"] = df[cols["Area"]] if cols.get("Area") is not None else ""
     out["Settore"] = df[cols["Settore"]] if cols.get("Settore") is not None else ""
     out["Emittente"] = df[cols["Emittente"]] if cols.get("Emittente") is not None else ""
