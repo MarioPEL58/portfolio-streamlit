@@ -327,9 +327,31 @@ def load_operations_from_excel(file_obj) -> pd.DataFrame:
         "Quantita": parse_numeric(df[cols["Quantita"]]),
     })
 
-    out["ID"] = df[cols["ID"]] if cols.get("ID") is not None else np.nan
-    out["Intermediario"] = df[cols["Intermediario"]] if cols.get("Intermediario") is not None else ""
+    # out["ID"] = df[cols["ID"]] if cols.get("ID") is not None else np.nan
+    out["Intermediario"] = df[cols["Intermediario"]] if cols.get("Intermediario") is not None else "Default"
+    out["Intermediario"] = (out["Intermediario"].fillna("Default").astype(str).str.strip().replace("", "Default"))
     out["Conto"] = (df[cols["Conto"]] if cols.get("Conto") is not None else "Default")
+    if cols.get("ID") is not None:   
+        out["ID"] = df[cols["ID"]]  
+    else:
+        generated_key = (
+            out["Ticker"].astype(str).str.strip()
+            + "|"
+            + out["Intermediario"].astype(str).str.strip()
+            + "|"
+            + out["Conto"].astype(str).str.strip()
+        )
+    
+        id_map = {
+            key: i
+            for i, key in enumerate(
+                sorted(generated_key.unique()),
+                start=1
+            )
+        }
+    
+        out["ID"] = generated_key.map(id_map)
+
     out["Prezzo"] = parse_numeric(df[cols["Prezzo"]]) if cols.get("Prezzo") is not None else np.nan
     out["SpeseEuro"] = (
         parse_numeric(df[cols["SpeseEuro"]]).fillna(0.0)
@@ -345,11 +367,14 @@ def load_operations_from_excel(file_obj) -> pd.DataFrame:
     )
     
     out["Nome"] = df[cols["Nome"]] if cols.get("Nome") is not None else out["Ticker"]
-    out["Tipo"] = df[cols["Tipo"]] if cols.get("Tipo") is not None else ""
+    out["Tipo"] = df[cols["Tipo"]] if cols.get("Tipo") is not None else "Asset"
+    out["Tipo"] = (out["Tipo"].fillna("Asset").astype(str).str.strip().replace("", "Asset"))
+
     out["Area"] = df[cols["Area"]] if cols.get("Area") is not None else ""
     out["Settore"] = df[cols["Settore"]] if cols.get("Settore") is not None else ""
     out["Emittente"] = df[cols["Emittente"]] if cols.get("Emittente") is not None else ""
-    out["Valuta"] = df[cols["Valuta"]] if cols.get("Valuta") is not None else ""
+    out["Valuta"] = df[cols["Valuta"]] if cols.get("Valuta") is not None else "EUR"
+    out["Valuta"] = (out["Valuta"].fillna("EUR").astype(str).str.strip().replace("", "EUR").str.upper())
     
     out["Moltiplicatore"] = (parse_numeric(df[cols["Moltiplicatore"]]).fillna(1.0) if cols.get("Moltiplicatore") is not None else 1.0)
     mask_opt = (out["Tipo"].astype(str).str.upper().apply(normalize_text).isin(OPTION_TYPE_ALIASES))

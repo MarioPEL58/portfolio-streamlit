@@ -951,9 +951,9 @@ def render_efficient_frontier(
         if weight > 0.0001
     )
     
-    with st.expander("📋 Formule portafoglio"):
+    with st.expander( f"📋 {t('efficient_frontier_formulas')}"):
     
-        st.caption("Portafoglio attuale")
+        st.caption(t("efficient_frontier_current_formula"))
         st.code(actual_formula)
     
         if selected_weights is not None:
@@ -964,7 +964,7 @@ def render_efficient_frontier(
                 if weight > 0.0001
             )
     
-            st.caption("Portafoglio selezionato")
+            st.caption( t("efficient_frontier_selected_formula"))
             st.code(selected_formula)
         
     with st.expander(

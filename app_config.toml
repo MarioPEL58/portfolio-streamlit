@@ -1,5 +1,5 @@
 [app]
-version = "2.1.0"
+version = "2.1.1"
 
 [ui]
 # puoi tenerlo vuoto o usarlo per defaults comuni in futuro
@@ -214,7 +214,7 @@ market_open = "mercato aperto"
 
 # help Guida 
 help_title = "ℹ️ Guida"
-help_intro = "Questa app ti aiuta a monitorare il portafoglio in modo completo."
+help_intro = "Questa app ti aiuta a monitorare il portafoglio in modo completo. Per maggiori informzioni consulta il manuale utente che trovi in fondo alla pagina."
 
 help_section_functions = "📊 Cosa puoi fare"
 help_fun_1 = "Visualizzare l\"andamento del portafoglio"
@@ -237,6 +237,9 @@ help_step_3 = "Analizza i risultati"
 help_step_4 = "Esporta i dati"
 
 help_tip = "Controlla sempre i dati dopo il caricamento"
+help_user_manual = "Manuale Utente"
+help_user_manual_desc = "Guida completa alle funzionalità dell'applicazione."
+help_manual_not_found = "Manuale utente non trovato."
 
 sidebar_data_source = "Sorgente dati"
 sidebar_upload_label = "Carica il file Excel"
@@ -454,6 +457,10 @@ efficient_frontier_max_drawdown = "Max Drawdown"
 efficient_frontier_historical_compare = "Confronto storico portafogli"
 efficient_frontier_compare_start_date = "Data iniziale confronto"
 efficient_frontier_base_100 = "Base 100"
+
+efficient_frontier_formulas = "Formule portafoglio"
+efficient_frontier_current_formula = "Portafoglio attuale"
+efficient_frontier_selected_formula = "Portafoglio selezionato"
 
 # ============================================================
 # MONTE CARLO
@@ -753,7 +760,7 @@ market_open = "market open"
 
 #Help guida 
 help_title = "ℹ️ Help"
-help_intro = "This app helps you track your portfolio effectively."
+help_intro = "This app helps you track your portfolio effectively. For more information, please refer to the User Manual available at the bottom of this page."
 
 help_section_functions = "📊 What you can do"
 help_fun_1 = "View portfolio performance"
@@ -776,6 +783,9 @@ help_step_3 = "Analyze results"
 help_step_4 = "Export data"
 
 help_tip = "Always verify your data after upload"
+help_user_manual = "User Manual"
+help_user_manual_desc = "Complete guide to all application features."
+help_manual_not_found = "User manual not found."
 
 sidebar_data_source = "Data source"
 sidebar_upload_label = "Upload Excel file"
@@ -994,6 +1004,10 @@ efficient_frontier_max_drawdown = "Maximum Drawdown"
 efficient_frontier_historical_compare = "Historical portfolio comparison"
 efficient_frontier_compare_start_date = "Comparison start date"
 efficient_frontier_base_100 = "Base 100"
+
+efficient_frontier_formulas = "Portfolio formulas"
+efficient_frontier_current_formula = "Current portfolio"
+efficient_frontier_selected_formula = "Selected portfolio"
 
 # ============================================================
 # MONTE CARLO
