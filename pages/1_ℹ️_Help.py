@@ -81,11 +81,13 @@ st.write(f"3. {t('help_step_3')}")
 st.write(f"4. {t('help_step_4')}")
 
 st.divider()
+with st.container(border=True):
 
-if st.button(
-    "📖 " + t("help_user_manual")
-):
-    show_user_manual(LANG)
+    st.markdown(f"### 📖 {t('help_user_manual')}")
+    st.caption(t("help_user_manual_desc"))
+
+    if st.button("📖 " + t("help_user_manual")):
+        show_user_manual(LANG)
 
 st.divider()
 
