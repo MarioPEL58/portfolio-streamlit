@@ -12,11 +12,19 @@ def show_user_manual(lang: str):
 
     if manual_path.exists():
 
-        st.markdown(
-            manual_path.read_text(
-                encoding="utf-8"
-            )
+        content = manual_path.read_text(
+            encoding="utf-8"
         )
+
+        st.download_button(
+            label="⬇️ Download",
+            data=content,
+            file_name=f"user_manual_{lang}.md",
+            mime="text/markdown",
+            width="stretch",
+        )
+
+        st.markdown(content)
 
     else:
 
