@@ -4,9 +4,11 @@ import streamlit as st
 from utils.i18n import t
 
 
-def render_user_manual():
+def render_user_manual(lang: str):
 
-    manual_path = Path("docs/user_manual.md")
+    manual_path = Path(
+        f"docs/user_manual_{lang}.md"
+    )
 
     with st.expander(
         f"📖 {t('help_user_manual')}",
