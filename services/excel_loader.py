@@ -349,7 +349,8 @@ def load_operations_from_excel(file_obj) -> pd.DataFrame:
     out["Area"] = df[cols["Area"]] if cols.get("Area") is not None else ""
     out["Settore"] = df[cols["Settore"]] if cols.get("Settore") is not None else ""
     out["Emittente"] = df[cols["Emittente"]] if cols.get("Emittente") is not None else ""
-    out["Valuta"] = df[cols["Valuta"]] if cols.get("Valuta") is not None else ""
+    out["Valuta"] = df[cols["Valuta"]] if cols.get("Valuta") is not None else "EUR"
+    out["Valuta"] = (out["Valuta"].fillna("EUR").astype(str).str.strip().replace("", "EUR").str.upper())
     
     out["Moltiplicatore"] = (parse_numeric(df[cols["Moltiplicatore"]]).fillna(1.0) if cols.get("Moltiplicatore") is not None else 1.0)
     mask_opt = (out["Tipo"].astype(str).str.upper().apply(normalize_text).isin(OPTION_TYPE_ALIASES))
