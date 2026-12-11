@@ -255,14 +255,6 @@ Le giornate con i rendimenti più elevati.
 
 Le giornate con i rendimenti più negativi.
 
-## Migliori Mesi
-
-I mesi storicamente più performanti.
-
-## Peggiori Mesi
-
-I mesi storicamente meno performanti.
-
 Queste informazioni possono essere utilizzate per analizzare la stagionalità del portafoglio.
 
 ---
