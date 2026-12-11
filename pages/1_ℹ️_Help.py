@@ -82,7 +82,7 @@ st.write(f"4. {t('help_step_4')}")
 
 st.divider()
 
-render_user_manual()
+render_user_manual(LANG)
 
 st.divider()
 
