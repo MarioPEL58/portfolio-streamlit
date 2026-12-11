@@ -73,8 +73,10 @@ Colonne supportate:
 - Nome
 - Valuta
 
-Per la corretta correlazione dei Dividendi o Cedole si deve definire l'ID nel foglio Operazioni in modo da assicurarne il legame univoco.
-Se si hanno gli stessi asset su intermediari o conti diversi usare id diversi.
+> Nota
+>
+> Per la corretta correlazione dei Dividendi o Cedole si deve definire l'ID nel foglio Operazioni in modo da assicurarne il legame univoco.
+> Se si hanno gli stessi asset su intermediari o conti diversi usare id diversi.
 ---
 
 ## MovimentiCash
