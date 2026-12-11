@@ -24,7 +24,9 @@ Le principali funzionalità includono:
 
 # Struttura del file Excel
 
-L'applicazione legge uno o più fogli Excel.
+L'applicazione legge uno o più fogli Excel. Dalla pagina help si può scaricare un file excel demo modificabile poi con i propri dati.
+I dati demo possono essere anche utilizzati direttamente per esplorare le funzionalità dell'applicazione.
+Di seguito la dei possibili fogli del file e le relative colonne sia opzionali che obbligatorie.
 
 ## Operazioni
 
