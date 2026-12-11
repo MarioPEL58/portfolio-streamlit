@@ -4,7 +4,7 @@ import os
 from config.config import load_config
 from utils.i18n import init_language, t
 from utils.demo import create_demo_file
-from components.help_manual import (render_user_manual)
+from components.help_manual import (show_user_manual)
 
 # ✅ CONFIG BASE
 CONFIG = load_config()
@@ -82,7 +82,10 @@ st.write(f"4. {t('help_step_4')}")
 
 st.divider()
 
-render_user_manual(LANG)
+if st.button(
+    "📖 " + t("help_user_manual")
+):
+    show_user_manual(LANG)
 
 st.divider()
 
