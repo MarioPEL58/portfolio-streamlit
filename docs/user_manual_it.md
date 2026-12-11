@@ -103,6 +103,7 @@ Foglio opzionale utilizzato per caricare posizioni iniziali già esistenti.
 Utile quando si vuole iniziare l'analisi da una situazione preesistente senza importare tutta la cronologia.
 
 ---
+# Funzionalità dell'Applicazione
 
 # Dashboard
 
