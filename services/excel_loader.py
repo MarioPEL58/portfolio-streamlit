@@ -327,9 +327,30 @@ def load_operations_from_excel(file_obj) -> pd.DataFrame:
         "Quantita": parse_numeric(df[cols["Quantita"]]),
     })
 
-    out["ID"] = df[cols["ID"]] if cols.get("ID") is not None else np.nan
+    # out["ID"] = df[cols["ID"]] if cols.get("ID") is not None else np.nan
     out["Intermediario"] = df[cols["Intermediario"]] if cols.get("Intermediario") is not None else ""
     out["Conto"] = (df[cols["Conto"]] if cols.get("Conto") is not None else "Default")
+    if cols.get("ID") is not None:   
+        out["ID"] = df[cols["ID"]]  
+    else:
+        generated_key = (
+            out["Ticker"].astype(str).str.strip()
+            + "|"
+            + out["Intermediario"].astype(str).str.strip()
+            + "|"
+            + out["Conto"].astype(str).str.strip()
+        )
+    
+        id_map = {
+            key: i
+            for i, key in enumerate(
+                sorted(generated_key.unique()),
+                start=1
+            )
+        }
+    
+        out["ID"] = generated_key.map(id_map)
+
     out["Prezzo"] = parse_numeric(df[cols["Prezzo"]]) if cols.get("Prezzo") is not None else np.nan
     out["SpeseEuro"] = (
         parse_numeric(df[cols["SpeseEuro"]]).fillna(0.0)
