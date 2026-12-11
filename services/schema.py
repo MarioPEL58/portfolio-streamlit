@@ -36,7 +36,7 @@ DIVIDEND_ALIASES = {
     "Nome": ["nome", "name"],
     "Valuta": ["valuta", "currency"]
 }
-REQUIRED_OPERATION_COLUMNS = ["Ticker", "Data", "Quantita"]
+REQUIRED_OPERATION_COLUMNS = ["Ticker", "Data", "Quantita","Prezzo"]
 REQUIRED_DIVIDEND_COLUMNS = ["Data", "DividendoNetto"]
 REQUIRED_START_COLUMNS = ["Data", "Ticker", "Quantita", "Prezzo"]
 REQUIRED_CASH_COLUMNS = ["Data","Valuta","Importo",]
