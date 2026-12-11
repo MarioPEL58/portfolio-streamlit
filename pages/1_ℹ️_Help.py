@@ -4,6 +4,7 @@ import os
 from config.config import load_config
 from utils.i18n import init_language, t
 from utils.demo import create_demo_file
+from components.help_manual import (render_user_manual)
 
 # ✅ CONFIG BASE
 CONFIG = load_config()
@@ -78,6 +79,10 @@ st.write(f"1. {t('help_step_1')}")
 st.write(f"2. {t('help_step_2')}")
 st.write(f"3. {t('help_step_3')}")
 st.write(f"4. {t('help_step_4')}")
+
+st.divider()
+
+render_user_manual()
 
 st.divider()
 
