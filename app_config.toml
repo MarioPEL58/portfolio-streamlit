@@ -214,7 +214,7 @@ market_open = "mercato aperto"
 
 # help Guida 
 help_title = "ℹ️ Guida"
-help_intro = "Questa app ti aiuta a monitorare il portafoglio in modo completo."
+help_intro = "Questa app ti aiuta a monitorare il portafoglio in modo completo. Per maggiori informzioni consulta il manuale utente che trovi in fondo alla pagina."
 
 help_section_functions = "📊 Cosa puoi fare"
 help_fun_1 = "Visualizzare l\"andamento del portafoglio"
@@ -760,7 +760,7 @@ market_open = "market open"
 
 #Help guida 
 help_title = "ℹ️ Help"
-help_intro = "This app helps you track your portfolio effectively."
+help_intro = "This app helps you track your portfolio effectively. For more information, please refer to the User Manual available at the bottom of this page."
 
 help_section_functions = "📊 What you can do"
 help_fun_1 = "View portfolio performance"
