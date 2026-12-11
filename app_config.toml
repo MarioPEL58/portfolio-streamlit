@@ -237,6 +237,8 @@ help_step_3 = "Analizza i risultati"
 help_step_4 = "Esporta i dati"
 
 help_tip = "Controlla sempre i dati dopo il caricamento"
+help_user_manual = "Manuale Utente"
+help_manual_not_found = "Manuale utente non trovato."
 
 sidebar_data_source = "Sorgente dati"
 sidebar_upload_label = "Carica il file Excel"
@@ -780,6 +782,8 @@ help_step_3 = "Analyze results"
 help_step_4 = "Export data"
 
 help_tip = "Always verify your data after upload"
+help_user_manual = "User Manual"
+help_manual_not_found = "User manual not found."
 
 sidebar_data_source = "Data source"
 sidebar_upload_label = "Upload Excel file"
