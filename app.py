@@ -737,6 +737,7 @@ with tab_heatmap:
     )
 
     # costruzione grafico
+    st.write(current.head())
     
     fig_treemap = pl_treemap(
         current,
