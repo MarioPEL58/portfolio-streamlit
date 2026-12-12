@@ -32,6 +32,16 @@ yf.set_tz_cache_location("yahoo_tz_cache")
 
 def download_close_prices(tickers: list[str], start_date: pd.Timestamp, end_date: pd.Timestamp, manual_prices: pd.DataFrame | None = None,):
     tickers = [t for t in tickers if isinstance(t, str) and t.strip()]
+    
+    if manual_prices is not None and not manual_prices.empty:
+
+    closes_manual = build_manual_closes(
+        manual_prices
+    )
+
+    st.write("MANUAL CLOSES")
+    st.dataframe(closes_manual)
+    
     if not tickers:
         return pd.DataFrame(), []
         
@@ -635,3 +645,22 @@ def fill_late_tickers_with_purchase_price(
         price_quality.loc[mask, ticker] = False
 
     return closes, price_quality
+
+def build_manual_closes(
+    manual_prices: pd.DataFrame,
+) -> pd.DataFrame:
+
+    if manual_prices is None or manual_prices.empty:
+        return pd.DataFrame()
+
+    closes_manual = (
+        manual_prices
+        .pivot(
+            index="Data",
+            columns="Ticker",
+            values="Valore",
+        )
+        .sort_index()
+    )
+
+    return closes_manual
