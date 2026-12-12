@@ -40,6 +40,8 @@ REQUIRED_OPERATION_COLUMNS = ["Ticker", "Data", "Quantita","Prezzo"]
 REQUIRED_DIVIDEND_COLUMNS = ["Data", "DividendoNetto"]
 REQUIRED_START_COLUMNS = ["Data", "Ticker", "Quantita", "Prezzo"]
 REQUIRED_CASH_COLUMNS = ["Data","Valuta","Importo",]
+REQUIRED_MANUAL_PRICE_COLUMNS = ["Data","Ticker","Valore",]
+
 SHEET_ALIASES = {
     "Operazioni": [
         "operazioni",
@@ -82,6 +84,15 @@ SHEET_ALIASES = {
         "cash transfer",
         "cash transfers",
     ],
+        "ValoriManuali": [
+        "valorimanuali",
+        "valori manuali",
+        "manual_prices",
+        "manual price",
+        "manual prices",
+        "prices manual",
+        "prezzi manuali",
+    ],
 }
 OPTION_TYPE_ALIASES = [
     "opzioni",
@@ -113,5 +124,32 @@ CASH_ALIASES = {
     "Descrizione": [
         "descrizione",
         "description",
+    ],
+}
+
+MANUAL_PRICE_ALIASES = {
+    "Data": [
+        "data",
+        "date",
+    ],
+
+    "Ticker": [
+        "ticker",
+        "symbol",
+        "simbolo",
+    ],
+
+    "Valore": [
+        "valore",
+        "value",
+        "close",
+        "prezzo",
+        "price",
+        "nav",
+    ],
+
+    "Valuta": [
+        "valuta",
+        "currency",
     ],
 }
