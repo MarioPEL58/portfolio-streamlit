@@ -116,7 +116,7 @@ try:
     dividends = load_dividends_from_excel(file_source)
     start_ops = load_start_from_excel(file_source)
     cash = load_cash_from_excel(file_source)
-    manual_prices = load_manual_prices_from_excel(file)
+    manual_prices = load_manual_prices_from_excel(file_source)
 
     st.write("MANUAL PRICES")
     st.dataframe(manual_prices)
