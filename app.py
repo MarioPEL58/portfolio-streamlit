@@ -118,10 +118,9 @@ try:
     cash = load_cash_from_excel(file_source)
     manual_prices = load_manual_prices_from_excel(file_source)
 
-    st.write("MANUAL PRICES")
-    st.dataframe(manual_prices)
-
     # # debug 
+    # st.write("MANUAL PRICES")
+    # st.dataframe(manual_prices)
     # st.write("START KEYS:", start_ops["PositionKey"].unique())
     # st.write("OPS KEYS:", ops["PositionKey"].unique())
     # st.write(ops[["Ticker", "Intermediario","Conto"]].head(20))
