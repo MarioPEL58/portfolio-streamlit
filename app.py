@@ -258,6 +258,9 @@ if not historical_data_available:
     st.warning(
         t("no_market_data_selected")
     )
+    
+st.write("MISSING PRIMA DEL WARNING:", missing)
+st.write("COLONNE CLOSES:", list(closes.columns))
 
 if missing:
     st.warning(t("missing_tickers") + ", ".join(missing))
