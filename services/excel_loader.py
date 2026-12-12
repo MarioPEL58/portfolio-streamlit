@@ -16,6 +16,8 @@ from services.schema import (
     OPTION_TYPE_ALIASES,
     CASH_ALIASES,
     REQUIRED_CASH_COLUMNS,
+    MANUAL_PRICE_ALIASES,
+    REQUIRED_MANUAL_PRICE_COLUMNS,
 )
 
 
@@ -270,6 +272,46 @@ def detect_excel_structure(file_obj) -> dict:
         else REQUIRED_CASH_COLUMNS.copy()
     )
     
+    # -------------------------
+    # Valori Manuali
+    # -------------------------
+
+    manual_sheet = find_sheet_name(
+        xls.sheet_names,
+        SHEET_ALIASES["ValoriManuali"]
+    )
+
+    manual_columns = {}
+
+    if manual_sheet is not None:
+
+        tmp = pd.read_excel(
+            BytesIO(excel_bytes),
+            sheet_name=manual_sheet,
+            engine="openpyxl",
+            nrows=30,
+        )
+
+        tmp = (
+            tmp
+            .dropna(axis=0, how="all")
+            .dropna(axis=1, how="all")
+        )
+
+        manual_columns = map_columns(
+            tmp,
+            MANUAL_PRICE_ALIASES
+        )
+
+    manual_missing = (
+        missing_required(
+            manual_columns,
+            REQUIRED_MANUAL_PRICE_COLUMNS
+        )
+        if manual_sheet is not None
+        else REQUIRED_MANUAL_PRICE_COLUMNS.copy()
+    )
+    
     return {
         "sheet_names": xls.sheet_names,
         "operations": {
@@ -296,6 +338,15 @@ def detect_excel_structure(file_obj) -> dict:
             "is_valid": (
                 cash_sheet is not None
                 and len(cash_missing) == 0
+            )
+        },
+        "manual_prices": {
+            "sheet_name": manual_sheet,
+            "columns": manual_columns,
+            "missing_required": manual_missing,
+            "is_valid": (
+                manual_sheet is not None
+                and len(manual_missing) == 0
             )
         },
     }
@@ -589,4 +640,69 @@ def load_cash_from_excel(file_obj) -> pd.DataFrame:
     out = out.reset_index(drop=True)
 
     return out
+    
+def load_manual_prices_from_excel(file_obj) -> pd.DataFrame:
 
+    structure = detect_excel_structure(file_obj)
+
+    if not structure["manual_prices"]["is_valid"]:
+
+        return pd.DataFrame(
+            columns=[
+                "Data",
+                "Ticker",
+                "Valore",
+                "Valuta",
+            ]
+        )
+
+    excel_bytes = read_excel_safely(file_obj)
+
+    sheet_name = structure["manual_prices"]["sheet_name"]
+    cols = structure["manual_prices"]["columns"]
+
+    df = pd.read_excel(
+        BytesIO(excel_bytes),
+        sheet_name=sheet_name,
+        engine="openpyxl"
+    )
+
+    df = (
+        df
+        .dropna(axis=0, how="all")
+        .dropna(axis=1, how="all")
+    )
+
+    out = pd.DataFrame()
+
+    out["Data"] = pd.to_datetime(
+        df[cols["Data"]],
+        errors="coerce",
+        dayfirst=True
+    )
+
+    out["Ticker"] = (
+        df[cols["Ticker"]]
+        .astype(str)
+        .str.strip()
+    )
+
+    out["Valore"] = parse_numeric(
+        df[cols["Valore"]]
+    )
+
+    out["Valuta"] = (
+        df[cols["Valuta"]]
+        if cols.get("Valuta") is not None
+        else "EUR"
+    )
+
+    out = out.dropna(
+        subset=["Data", "Ticker", "Valore"]
+    )
+
+    out = out.sort_values(
+        ["Ticker", "Data"]
+    )
+
+    return out.reset_index(drop=True)
