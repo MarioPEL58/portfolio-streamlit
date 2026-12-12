@@ -30,7 +30,7 @@ session.headers.update({'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)
 # Configurazione della cache interna nativa dei fusi orari di yfinance
 yf.set_tz_cache_location("yahoo_tz_cache")
 
-def download_close_prices(tickers: list[str], start_date: pd.Timestamp, end_date: pd.Timestamp):
+def download_close_prices(tickers: list[str], start_date: pd.Timestamp, end_date: pd.Timestamp, manual_prices: pd.DataFrame | None = None,):
     tickers = [t for t in tickers if isinstance(t, str) and t.strip()]
     if not tickers:
         return pd.DataFrame(), []
