@@ -222,7 +222,8 @@ end_date = pd.Timestamp.today().normalize()
 closes, missing = download_close_prices(
     filtered_tickers,
     download_start_date,
-    end_date
+    end_date,
+    manual_prices=manual_prices,
 )
 # Price download new  end 
 
