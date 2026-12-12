@@ -32,6 +32,8 @@ yf.set_tz_cache_location("yahoo_tz_cache")
 
 def download_close_prices(tickers: list[str], start_date: pd.Timestamp, end_date: pd.Timestamp, manual_prices: pd.DataFrame | None = None,):
     tickers = [t for t in tickers if isinstance(t, str) and t.strip()]
+    
+    st.write("MANUAL_ROWS", len(manual_prices))
     st.write("FILTERED:",tickers)
     
     st.write("MANUAL:",manual_prices["Ticker"].unique().tolist())
@@ -111,11 +113,12 @@ def download_close_prices(tickers: list[str], start_date: pd.Timestamp, end_date
         # =====================================================
         
         if manual_prices is not None and not manual_prices.empty:
-        
+            
+            st.write("USANDO PREZZI MANUALI")
             closes_manual = build_manual_closes(
                 manual_prices
             )
-        
+            st.write(" Dopo build_manual_closes() closes_manual len ", len(closes_manual))
             for ticker in closes_manual.columns:
         
                 if ticker in tickers:
