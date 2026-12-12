@@ -119,8 +119,8 @@ try:
     manual_prices = load_manual_prices_from_excel(file_source)
 
     # # debug 
-    st.write("MANUAL PRICES SHAPE")
-    st.write(manual_prices.shape)
+    # st.write("MANUAL PRICES SHAPE")
+    # st.write(manual_prices.shape)
     # st.write("START KEYS:", start_ops["PositionKey"].unique())
     # st.write("OPS KEYS:", ops["PositionKey"].unique())
     # st.write(ops[["Ticker", "Intermediario","Conto"]].head(20))
@@ -258,9 +258,6 @@ if not historical_data_available:
     st.warning(
         t("no_market_data_selected")
     )
-    
-st.write("MISSING PRIMA DEL WARNING:", missing)
-st.write("COLONNE CLOSES:", list(closes.columns))
 
 if missing:
     st.warning(t("missing_tickers") + ", ".join(missing))
