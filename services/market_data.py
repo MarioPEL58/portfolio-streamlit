@@ -110,6 +110,33 @@ def download_close_prices(tickers: list[str], start_date: pd.Timestamp, end_date
     
         closes = closes.sort_index()
         
+        # =====================================================
+        # Integrazione serie manuali
+        # =====================================================
+        
+        if manual_prices is not None and not manual_prices.empty:
+        
+            closes_manual = build_manual_closes(
+                manual_prices
+            )
+        
+            for ticker in closes_manual.columns:
+        
+                if ticker in tickers:
+        
+                    closes = closes.drop(
+                        columns=[ticker],
+                        errors="ignore"
+                    )
+        
+                    closes = closes.join(
+                        closes_manual[[ticker]],
+                        how="outer"
+                    )
+        # =====================================================
+        # Integrazione serie manuali end 
+        # =====================================================
+        
         # Pulizia base & Outlier
         closes = closes.replace([0, np.inf, -np.inf], np.nan)
         returns = closes.pct_change()
