@@ -120,7 +120,7 @@ try:
 
     # # debug 
     st.write("MANUAL PRICES SHAPE")
-    st.write(manual_prices_df.shape)
+    st.write(manual_prices.shape)
     # st.write("START KEYS:", start_ops["PositionKey"].unique())
     # st.write("OPS KEYS:", ops["PositionKey"].unique())
     # st.write(ops[["Ticker", "Intermediario","Conto"]].head(20))
