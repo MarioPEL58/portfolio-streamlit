@@ -116,6 +116,10 @@ try:
     dividends = load_dividends_from_excel(file_source)
     start_ops = load_start_from_excel(file_source)
     cash = load_cash_from_excel(file_source)
+    manual_prices = load_manual_prices_from_excel(file)
+
+    st.write("MANUAL PRICES")
+    st.dataframe(manual_prices)
 
     # # debug 
     # st.write("START KEYS:", start_ops["PositionKey"].unique())
