@@ -108,33 +108,7 @@ def download_close_prices(tickers: list[str], start_date: pd.Timestamp, end_date
     
         closes = closes.sort_index()
         
-        # =====================================================
-        # Integrazione serie manuali
-        # =====================================================
-        
-        if manual_prices is not None and not manual_prices.empty:
-            
-            st.write("USANDO PREZZI MANUALI")
-            closes_manual = build_manual_closes(
-                manual_prices
-            )
-            st.write(" Dopo build_manual_closes() closes_manual len ", len(closes_manual))
-            for ticker in closes_manual.columns:
-        
-                if ticker in tickers:
-        
-                    closes = closes.drop(
-                        columns=[ticker],
-                        errors="ignore"
-                    )
-        
-                    closes = closes.join(
-                        closes_manual[[ticker]],
-                        how="outer"
-                    )
-        # =====================================================
-        # Integrazione serie manuali end 
-        # =====================================================
+
         
         # Pulizia base & Outlier
         closes = closes.replace([0, np.inf, -np.inf], np.nan)
@@ -150,6 +124,34 @@ def download_close_prices(tickers: list[str], start_date: pd.Timestamp, end_date
             st.caption(tr("prices_corrected",count=invalid_points))
             #st.caption(f"⚠️ Correzione automatica di {invalid_points} prezzi anomali")
         
+    # =====================================================
+    # Integrazione serie manuali
+    # =====================================================
+    
+    if manual_prices is not None and not manual_prices.empty:
+        
+        st.write("USANDO PREZZI MANUALI")
+        closes_manual = build_manual_closes(
+            manual_prices
+        )
+        st.write(" Dopo build_manual_closes() closes_manual len ", len(closes_manual))
+        for ticker in closes_manual.columns:
+    
+            if ticker in tickers:
+    
+                closes = closes.drop(
+                    columns=[ticker],
+                    errors="ignore"
+                )
+    
+                closes = closes.join(
+                    closes_manual[[ticker]],
+                    how="outer"
+                )
+    # =====================================================
+    # Integrazione serie manuali end 
+    # =====================================================  
+    
     # Missing ticker (Obbligazioni)
     missing = [t for t in tickers if (t not in closes.columns or closes[t].dropna().empty)]
     isins_caricati = []
