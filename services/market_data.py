@@ -682,5 +682,15 @@ def build_manual_closes(
         )
         .sort_index()
     )
+    
+    full_index = pd.date_range(
+        closes_manual.index.min(),
+        closes_manual.index.max(),
+        freq="D",
+    )
+
+    closes_manual = closes_manual.reindex(full_index)
+
+    closes_manual = closes_manual.interpolate(method="time")
 
     return closes_manual
