@@ -114,6 +114,29 @@ Optional worksheet used to load existing initial positions.
 
 Useful when starting portfolio analysis from a pre-existing situation without importing the entire transaction history.
 
+## Manual Values
+
+Optional worksheet for entering historical valuations of instruments unavailable on Yahoo Finance, such as insurance policies, pension funds, and other investments.
+
+Supported columns:
+
+- Date
+- Ticker
+- Value
+- Currency (optional EUR used as default if not defined )
+
+### Value Interpolation
+
+Between two available valuations, the application uses time-based linear interpolation to reconstruct daily values.
+
+Intermediate values are estimates and do not represent actual market quotations.
+
+After the latest available valuation, the last known value is carried forward.
+
+Interpolation allows the construction of a continuous historical series, but it may affect return, volatility, and risk statistics.
+
+For more representative analyses, users are encouraged to update manual valuations regularly.
+
 ---
 
 # Application Features
