@@ -36,15 +36,50 @@ def download_close_prices(tickers: list[str], start_date: pd.Timestamp, end_date
     if not tickers:
         return pd.DataFrame(), []
         
+    # yahoo_tickers = []
+    # isins = []
+    
+    # for symbol in tickers:
+    #     if is_isin(symbol):
+    #         isins.append(symbol)
+    #     else:
+    #         yahoo_tickers.append(symbol)
+
+    # =====================================================
+    # Identificazione ticker con prezzi manuali
+    # =====================================================
+
+    manual_tickers = set()
+
+    if manual_prices is not None and not manual_prices.empty:
+        manual_tickers = set(
+            manual_prices["Ticker"]
+            .dropna()
+            .astype(str)
+            .str.strip()
+        )
+
+    # =====================================================
+    # Separazione ticker per fonte
+    # =====================================================
+
     yahoo_tickers = []
     isins = []
-    
+
     for symbol in tickers:
+
+        # Priorità 1: ValoriManuali
+        if symbol in manual_tickers:
+            continue
+
+        # Priorità 2: ISIN
         if is_isin(symbol):
             isins.append(symbol)
+
+        # Priorità 3: Yahoo
         else:
             yahoo_tickers.append(symbol)
-            
+               
     if yahoo_tickers:
         try:
             # 🚀 FIX: Passiamo la sessione standard robusta. yfinance la accetta 
