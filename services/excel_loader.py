@@ -377,7 +377,7 @@ def load_operations_from_excel(file_obj) -> pd.DataFrame:
         "Data": pd.to_datetime(df[cols["Data"]], dayfirst=True, errors="coerce"),
         "Quantita": parse_numeric(df[cols["Quantita"]]),
     })
-
+    out["ISIN"] = (df[cols["ISIN"]].astype("string").str.strip() if cols.get("ISIN") is not None else pd.NA )
     # out["ID"] = df[cols["ID"]] if cols.get("ID") is not None else np.nan
     out["Intermediario"] = df[cols["Intermediario"]] if cols.get("Intermediario") is not None else "Default"
     out["Intermediario"] = (out["Intermediario"].fillna("Default").astype(str).str.strip().replace("", "Default"))
