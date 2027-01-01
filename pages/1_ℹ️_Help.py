@@ -5,6 +5,7 @@ from config.config import load_config
 from utils.i18n import init_language, t
 from utils.demo import create_demo_file
 from components.help_manual import (show_user_manual)
+from utils.analytics import track_event
 
 # ✅ CONFIG BASE
 CONFIG = load_config()
@@ -67,7 +68,12 @@ with col2:
     )
 with col3:
     if st.button("⚡ " + t("help_use_demo")):
+
         st.session_state.use_demo = True
+
+        # Registra l'avvio della demo
+        track_event("demo_started")
+
         st.switch_page("app.py")
     
 st.divider()

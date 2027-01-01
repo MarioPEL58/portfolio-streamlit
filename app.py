@@ -28,6 +28,9 @@ from utils.finance import annual_to_daily_rate, get_dynamic_max
 from utils.formatting import fmt_eur, fmt_pct, style_pl_column
 from utils.demo import create_demo_file
 from utils.display import get_display_columns
+import hashlib
+from utils.analytics import track_event
+
 from components.tables import render_positions_table, render_performance_table, render_operations_table
 from components.tables import render_best_worst_days
 from components.downloads import render_download_tab
@@ -177,6 +180,20 @@ effective_min_filter_date = min_filter_date or default_start
 if ops.empty:
     st.warning(t("no_ops_after_date"))
     st.stop()
+# =====================================================
+# ANALYTICS - CARICAMENTO PORTAFOGLIO PERSONALE
+# =====================================================
+
+if uploaded_file is not None:
+
+    file_hash = hashlib.sha256(
+        uploaded_file.getvalue()
+    ).hexdigest()
+
+    if st.session_state.get("last_uploaded_file_hash") != file_hash:
+
+        if track_event("portfolio_uploaded"):
+            st.session_state.last_uploaded_file_hash = file_hash
 
 st.success(f"{t('file_loaded')} {file_label}")
 
