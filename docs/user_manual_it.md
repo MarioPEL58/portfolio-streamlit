@@ -108,6 +108,29 @@ Foglio opzionale utilizzato per caricare posizioni iniziali già esistenti.
 
 Utile quando si vuole iniziare l'analisi da una situazione preesistente senza importare tutta la cronologia.
 
+## ValoriManuali
+
+Foglio opzionale per inserire le valorizzazioni storiche di strumenti non disponibili su Yahoo Finance, come polizze assicurative, fondi pensione e altri investimenti.
+
+Colonne supportate:
+
+- Data
+- Ticker
+- Valore
+- Valuta (optionale, utilizza EUR come default )
+
+### Interpolazione dei valori
+
+Tra due valorizzazioni disponibili, l'applicazione utilizza un'interpolazione lineare basata sul tempo per ricostruire i valori giornalieri.
+
+I valori intermedi sono stimati e non rappresentano quotazioni effettive.
+
+Dopo l'ultima valorizzazione disponibile viene mantenuto l'ultimo valore noto.
+
+L'interpolazione consente di costruire una serie storica continua, ma può influenzare le statistiche di rendimento, volatilità e rischio.
+
+Per ottenere analisi più rappresentative, si consiglia di aggiornare periodicamente le valorizzazioni manuali.
+
 ---
 # Funzionalità dell'Applicazione
 

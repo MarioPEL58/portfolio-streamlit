@@ -17,7 +17,7 @@ from components.backtest_view import render_backtest
 from components.efficient_frontier_view import render_efficient_frontier
 from components.operations_preview import render_operations_preview
 from components.filters import render_filters
-from services.excel_loader import load_dividends_from_excel, load_operations_from_excel, load_start_from_excel, load_cash_from_excel, detect_excel_structure
+from services.excel_loader import load_dividends_from_excel, load_operations_from_excel, load_start_from_excel, load_cash_from_excel, load_manual_prices_from_excel, detect_excel_structure
 from services.market_data import download_close_prices, report_late_tickers, fill_late_tickers_with_purchase_price, prepare_backtest_closes_eur
 from services.portfolio import build_portfolio
 from services.portfolio_metrics import compute_portfolio_xirr
@@ -116,8 +116,11 @@ try:
     dividends = load_dividends_from_excel(file_source)
     start_ops = load_start_from_excel(file_source)
     cash = load_cash_from_excel(file_source)
+    manual_prices = load_manual_prices_from_excel(file_source)
 
     # # debug 
+    # st.write("MANUAL PRICES SHAPE")
+    # st.write(manual_prices.shape)
     # st.write("START KEYS:", start_ops["PositionKey"].unique())
     # st.write("OPS KEYS:", ops["PositionKey"].unique())
     # st.write(ops[["Ticker", "Intermediario","Conto"]].head(20))
@@ -218,7 +221,8 @@ end_date = pd.Timestamp.today().normalize()
 closes, missing = download_close_prices(
     filtered_tickers,
     download_start_date,
-    end_date
+    end_date,
+    manual_prices=manual_prices,
 )
 # Price download new  end 
 

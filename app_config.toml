@@ -19,7 +19,7 @@ icon = "📈"
 [lang.it]
 
 # HEADER
-subtitle = "Carica un file Excel con il foglio Operazioni e ricostruisci il valore del portafoglio nel tempo."
+subtitle = "Monitora e analizza il tuo portafoglio caricando un file Excel con le operazioni. Vuoi esplorare le funzionalità? Nella sezione Help trovi un file demo pronto da utilizzare e il Manuale Utente con la descrizione dettagliata della struttura del file Excel e delle funzionalità dell'applicazione."
 dev_warning = "⚠️ Ambiente di sviluppo"
 
 # INPUT / LOADING
@@ -565,7 +565,7 @@ mc_disclaimer = "La simulazione Monte Carlo rappresenta scenari probabilistici b
 [lang.en]
 
 # HEADER
-subtitle = "Upload an Excel file with the Operations sheet and rebuild your portfolio over time."
+subtitle = "Track and analyze your portfolio by uploading an Excel file with your transactions. Want to explore the features? In the Help section, you'll find a ready-to-use demo file and the User Manual, with detailed information about the Excel file structure and application features."
 dev_warning = "⚠️ Development environment"
 
 # INPUT / LOADING

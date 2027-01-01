@@ -30,20 +30,56 @@ session.headers.update({'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)
 # Configurazione della cache interna nativa dei fusi orari di yfinance
 yf.set_tz_cache_location("yahoo_tz_cache")
 
-def download_close_prices(tickers: list[str], start_date: pd.Timestamp, end_date: pd.Timestamp):
+def download_close_prices(tickers: list[str], start_date: pd.Timestamp, end_date: pd.Timestamp, manual_prices: pd.DataFrame | None = None,):
     tickers = [t for t in tickers if isinstance(t, str) and t.strip()]
+    
     if not tickers:
         return pd.DataFrame(), []
         
+    # yahoo_tickers = []
+    # isins = []
+    
+    # for symbol in tickers:
+    #     if is_isin(symbol):
+    #         isins.append(symbol)
+    #     else:
+    #         yahoo_tickers.append(symbol)
+
+    # =====================================================
+    # Identificazione ticker con prezzi manuali
+    # =====================================================
+
+    manual_tickers = set()
+
+    if manual_prices is not None and not manual_prices.empty:
+        manual_tickers = set(
+            manual_prices["Ticker"]
+            .dropna()
+            .astype(str)
+            .str.strip()
+        )
+
+    # =====================================================
+    # Separazione ticker per fonte
+    # =====================================================
+
     yahoo_tickers = []
     isins = []
-    
+
     for symbol in tickers:
+
+        # Priorità 1: ValoriManuali
+        if symbol in manual_tickers:
+            continue
+
+        # Priorità 2: ISIN
         if is_isin(symbol):
             isins.append(symbol)
+
+        # Priorità 3: Yahoo
         else:
             yahoo_tickers.append(symbol)
-            
+               
     if yahoo_tickers:
         try:
             # 🚀 FIX: Passiamo la sessione standard robusta. yfinance la accetta 
@@ -102,6 +138,8 @@ def download_close_prices(tickers: list[str], start_date: pd.Timestamp, end_date
     
         closes = closes.sort_index()
         
+
+        
         # Pulizia base & Outlier
         closes = closes.replace([0, np.inf, -np.inf], np.nan)
         returns = closes.pct_change()
@@ -116,6 +154,33 @@ def download_close_prices(tickers: list[str], start_date: pd.Timestamp, end_date
             st.caption(tr("prices_corrected",count=invalid_points))
             #st.caption(f"⚠️ Correzione automatica di {invalid_points} prezzi anomali")
         
+    # =====================================================
+    # Integrazione serie manuali
+    # =====================================================
+    
+    if manual_prices is not None and not manual_prices.empty:
+        
+        closes_manual = build_manual_closes(
+            manual_prices
+        )
+        
+        for ticker in closes_manual.columns:
+    
+            if ticker in tickers:
+    
+                closes = closes.drop(
+                    columns=[ticker],
+                    errors="ignore"
+                )
+    
+                closes = closes.join(
+                    closes_manual[[ticker]],
+                    how="outer"
+                )
+    # =====================================================
+    # Integrazione serie manuali end 
+    # =====================================================  
+    
     # Missing ticker (Obbligazioni)
     missing = [t for t in tickers if (t not in closes.columns or closes[t].dropna().empty)]
     isins_caricati = []
@@ -635,3 +700,32 @@ def fill_late_tickers_with_purchase_price(
         price_quality.loc[mask, ticker] = False
 
     return closes, price_quality
+
+def build_manual_closes(
+    manual_prices: pd.DataFrame,
+) -> pd.DataFrame:
+
+    if manual_prices is None or manual_prices.empty:
+        return pd.DataFrame()
+
+    closes_manual = (
+        manual_prices
+        .pivot(
+            index="Data",
+            columns="Ticker",
+            values="Valore",
+        )
+        .sort_index()
+    )
+    
+    full_index = pd.date_range(
+        closes_manual.index.min(),
+        closes_manual.index.max(),
+        freq="D",
+    )
+
+    closes_manual = closes_manual.reindex(full_index)
+
+    closes_manual = closes_manual.interpolate(method="time")
+
+    return closes_manual

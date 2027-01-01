@@ -37,6 +37,29 @@ def render_download_tab(series, current, ops):
 
     ops_df = ops.copy()
 
+    # Recupera ISIN dalle operazioni
+    if "ISIN" in ops.columns:
+
+        isin_map = (
+            ops.dropna(subset=["ISIN"])
+            .drop_duplicates(subset=["Ticker"])
+            .set_index("Ticker")["ISIN"]
+        )
+
+        current_df["ISIN"] = (
+            current_df["Ticker"].map(isin_map)
+        )
+
+        # Sposta ISIN subito dopo Ticker
+        cols = current_df.columns.tolist()
+
+        cols.remove("ISIN")
+
+        pos = cols.index("Ticker") + 1
+        cols.insert(pos, "ISIN")
+
+        current_df = current_df[cols]
+        
     # ✅ versione tradotta (opzionale ma consigliata)
     ts_display = ts_df.rename(columns=columns_map)
     current_display = current_df.rename(columns=columns_map)
